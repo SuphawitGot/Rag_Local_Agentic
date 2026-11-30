@@ -552,8 +552,9 @@ def _which_previous(question, intent, options):
             'reason': 'follow_up_choice', 'agent_coverage': {'intent': intent.intent, 'follow_up': len(options)}}
 
 
-# Shown when the input is too short or unknown to answer: questions that work on the documents.
-EXAMPLE_QUESTIONS = ('Which projects use a PLC?', 'โปรเจคไหนใช้ deep learning บ้าง',
+# Shown when the input is too short or unknown to answer: questions that passed the last evaluation
+# (2026-11-26). "Which projects use a PLC?" and "โปรเจคไหนใช้ deep learning บ้าง" failed it.
+EXAMPLE_QUESTIONS = ('Which projects use a Ring Light?', 'กล้อง BASLER ใช้ใน project ไหนบ้าง',
                      'Compare the process cycle time of Test Report Decal and Tray Checker',
                      'เปรียบเทียบจำนวนกล้องของ ACME กับ Test Report ยา')
 THAI_LETTER = re.compile(r'[\u0e00-\u0e7f]')

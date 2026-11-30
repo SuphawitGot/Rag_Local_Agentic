@@ -1,16 +1,49 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import SourceList from './SourceList';
 import TimingDetails from './TimingDetails';
 import FeedbackButtons from './FeedbackButtons';
 import { downloadReport } from '../api/report';
 
-// Questions that work on the current documents, in both languages, to show what can be asked.
-const EXAMPLES = [
-  'Which projects use a PLC?',
-  'โปรเจคไหนใช้ deep learning บ้าง',
-  'Compare the process cycle time of Test Report Decal and Tray Checker',
-  'เปรียบเทียบจำนวนกล้องของ ACME กับ Test Report ยา',
+// Questions that passed the latest evaluation (2026-11-26/27, ids from evaluation/cases), to show what
+// can be asked. A new chat shows 2 English and 2 Thai ones, picked at random. "Which projects use a
+// PLC?" and "โปรเจคไหนใช้ deep learning บ้าง" were shown until v1.24.3 but failed that evaluation.
+const EXAMPLES_EN = [
+  'Which projects use a Ring Light?',                                                    // D11
+  'Which projects read or check barcodes?',                                              // D5
+  'Which projects use Zebra Aurora software?',                                           // D7
+  'Which projects are for the pharmaceutical industry?',                                 // H32
+  'What is the process cycle time of the ACME auto label inspection?',                  // S3
+  'What is the price of the Tray Checker system?',                                     // S6
+  'How many cameras does the Nexo snackpack bottle inspection need?',                     // S4
+  'What are the price, lead time and warranty of the Tray Checker system?',            // H1
+  'Compare the process cycle time of Test Report Decal and Tray Checker',            // C1
+  'Compare the lead time of Tray Checker, ACME auto label and the BlueLeaf Data Bridge project', // H9
+  'Generate a report for the ACME auto label inspection project',                       // R1
 ];
+const EXAMPLES_TH = [
+  'กล้อง BASLER ใช้ใน project ไหนบ้าง',                                                  // D1
+  'โปรเจคไหนบ้างที่อ่านบาร์โค้ด',                                                         // D10
+  'มีโปรเจคไหนบ้างที่ตรวจสิ่งแปลกปลอม',                                                   // D6
+  'โปรเจคไหนบ้างที่ใช้ไฟ backlight',                                                      // H8
+  'เปรียบเทียบจำนวนกล้องของ ACME กับ Test Report ยา',                                    // C2
+  'Test Report ยา ราคาเท่าไหร่',                                                          // S5
+  'ปัญหาของลูกค้าในโปรเจค Data Bridge มีอะไรบ้าง',                                          // H15
+  'ระบบตรวจ valve ของ QVX ใช้เลนส์กี่มิล และใช้ไฟแบบไหน',                                // H3
+];
+
+function pick(list, count) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, count);
+}
+
+function pickExamples() {
+  // English first, then Thai, so the two languages read as two pairs.
+  return [...pick(EXAMPLES_EN, 2), ...pick(EXAMPLES_TH, 2)];
+}
 
 // Two uploads with the same name: tell them apart by upload order, not by an internal ID.
 function copyLabel(project, options) {
@@ -22,6 +55,16 @@ export default function MessageList({ messages = [], searching = false, pendingI
   const viewport = useRef(null);
   const followLatest = useRef(true);
   const [showLatest, setShowLatest] = useState(false);
+  const [examples, setExamples] = useState(pickExamples);
+  const empty = messages.length === 0;
+
+  // Fresh examples each time the chat becomes empty again (New chat), not on every render.
+  // The first render already picked some; picking again then would swap them after they show.
+  const wasEmpty = useRef(empty);
+  useEffect(() => {
+    if (empty && !wasEmpty.current) setExamples(pickExamples());
+    wasEmpty.current = empty;
+  }, [empty]);
 
   function jumpToLatest() {
     const node = viewport.current;
@@ -49,7 +92,7 @@ export default function MessageList({ messages = [], searching = false, pendingI
         <h2>Ask about past projects</h2>
         <p>Answers come from the uploaded project PDFs, with the pages they came from.</p>
         <div className="examples" aria-label="Example questions">
-          {EXAMPLES.map(example => <button key={example} type="button" className="btn-secondary"
+          {examples.map(example => <button key={example} type="button" className="btn-secondary"
             disabled={searching} onClick={() => onAsk(example)}>{example}</button>)}
         </div>
       </div> : <div className="column">{messages.map(message => message.role === 'user'
