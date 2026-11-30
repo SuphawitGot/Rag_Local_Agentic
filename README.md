@@ -4,7 +4,7 @@ A chat assistant that answers questions about a company's project PDFs (test rep
 designs, quotations and manuals, in Thai and English) and shows the PDF page each answer came from.
 It runs on one office PC: the documents, the vector database and the language model never leave it.
 
-Built during a software internship (September to November 2026) at a machine-vision systems
+Built during a software internship (September to December 2026) at a machine-vision systems
 integrator, for its sales and engineering team, who used it on the office network.
 
 > **About this copy.** This is a cleaned public copy of a private company repository, published
