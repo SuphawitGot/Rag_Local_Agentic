@@ -33,30 +33,7 @@ integrator, for its sales and engineering team, who used it on the office networ
 
 ## How it works
 
-```mermaid
-flowchart LR
-    subgraph Ingest["When a PDF is added (once)"]
-        A[PDF upload] --> B[Text + tables<br/>pdfplumber]
-        B --> C[OCR of image pages<br/>PaddleOCR, GPU]
-        C --> D[Chunks + F2LLM-v2<br/>embeddings]
-        D --> E[(ChromaDB)]
-        C --> F[Cover title, project group,<br/>project card]
-    end
-    subgraph Ask["When a question is asked"]
-        Q[Question] --> G[Qwen3 14B classifies it<br/>+ Python resolves project names]
-        G --> H{LangGraph<br/>workflow}
-        H --> H1[One project]
-        H --> H2[Find / rank projects]
-        H --> H3[Compare]
-        H --> H4[Report]
-        H --> H5[Ask back]
-        H1 & H2 & H3 & H4 --> S[Search: meaning + keywords<br/>+ exact text on every page]
-        S --> R[Qwen reads excerpts,<br/>quotes its evidence]
-        R --> V[Python verifies quotes,<br/>numbers and conditions]
-        V --> O[Answer + page citations]
-    end
-    E -.-> S
-```
+![How RagSale works: adding a PDF, then answering a question](docs/how-it-works.svg)
 
 Design choices that mattered most:
 

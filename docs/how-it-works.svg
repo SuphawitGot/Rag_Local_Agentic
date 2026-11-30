@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 930" width="960" height="930" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .t { font-size: 15px; font-weight: 600; fill: #1f2328; text-anchor: middle; }
+      .s { font-size: 13px; fill: #424a53; text-anchor: middle; }
+      .h { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .n { font-size: 13px; fill: #57606a; }
+      .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
+      .doc { fill: #eaf2fb; stroke: #3d74b8; stroke-width: 1.5; }
+      .qwen { fill: #f1ecfb; stroke: #7c5cc4; stroke-width: 1.5; }
+      .py { fill: #e7f5ec; stroke: #2f8a4e; stroke-width: 1.5; }
+      .store { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5; }
+      .flow { fill: #fff6e5; stroke: #c98a14; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="960" height="930" rx="12" fill="#ffffff"/>
+
+  <!-- 1. Ingest -->
+  <rect x="16" y="16" width="928" height="282" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="h" x="36" y="50">1  When a PDF is added (once per file)</text>
+
+  <rect class="doc" x="36" y="76" width="150" height="74" rx="8"/>
+  <text class="t" x="111" y="108">PDF upload</text>
+  <text class="s" x="111" y="128">Thai / English</text>
+
+  <rect class="doc" x="216" y="76" width="150" height="74" rx="8"/>
+  <text class="t" x="291" y="108">Text + tables</text>
+  <text class="s" x="291" y="128">pdfplumber</text>
+
+  <rect class="doc" x="396" y="76" width="150" height="74" rx="8"/>
+  <text class="t" x="471" y="108">OCR image pages</text>
+  <text class="s" x="471" y="128">PaddleOCR (GPU)</text>
+
+  <rect class="doc" x="576" y="76" width="150" height="74" rx="8"/>
+  <text class="t" x="651" y="108">Chunks + vectors</text>
+  <text class="s" x="651" y="128">F2LLM-v2-0.6B</text>
+
+  <path class="store" d="M756,88 a75,12 0 0 1 150,0 v52 a75,12 0 0 1 -150,0 z"/>
+  <path d="M756,88 a75,12 0 0 0 150,0" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+  <text class="t" x="831" y="124">ChromaDB</text>
+
+  <line class="line" x1="186" y1="113" x2="214" y2="113" marker-end="url(#arrow)"/>
+  <line class="line" x1="366" y1="113" x2="394" y2="113" marker-end="url(#arrow)"/>
+  <line class="line" x1="546" y1="113" x2="574" y2="113" marker-end="url(#arrow)"/>
+  <line class="line" x1="726" y1="113" x2="754" y2="113" marker-end="url(#arrow)"/>
+
+  <rect class="doc" x="396" y="196" width="330" height="74" rx="8"/>
+  <text class="t" x="561" y="228">Cover title · project group · project card</text>
+  <text class="s" x="561" y="248">a revision joins its project automatically</text>
+  <line class="line" x1="471" y1="150" x2="471" y2="194" marker-end="url(#arrow)"/>
+
+  <path class="store" d="M756,208 a75,12 0 0 1 150,0 v52 a75,12 0 0 1 -150,0 z"/>
+  <path d="M756,208 a75,12 0 0 0 150,0" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+  <text class="t" x="831" y="244">SQLite</text>
+  <line class="line" x1="726" y1="233" x2="754" y2="233" marker-end="url(#arrow)"/>
+
+  <!-- 2. Ask -->
+  <rect x="16" y="316" width="928" height="530" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="h" x="36" y="350">2  When a question is asked</text>
+
+  <rect class="doc" x="36" y="376" width="140" height="74" rx="8"/>
+  <text class="t" x="106" y="418">Question</text>
+
+  <rect class="qwen" x="206" y="376" width="230" height="74" rx="8"/>
+  <text class="t" x="321" y="408">Qwen3 14B</text>
+  <text class="s" x="321" y="428">what kind of question is it?</text>
+
+  <rect class="py" x="466" y="376" width="230" height="74" rx="8"/>
+  <text class="t" x="581" y="408">Python</text>
+  <text class="s" x="581" y="428">which projects does it name?</text>
+
+  <rect class="flow" x="726" y="376" width="180" height="74" rx="8"/>
+  <text class="t" x="816" y="408">LangGraph</text>
+  <text class="s" x="816" y="428">picks a workflow</text>
+
+  <line class="line" x1="176" y1="413" x2="204" y2="413" marker-end="url(#arrow)"/>
+  <line class="line" x1="436" y1="413" x2="464" y2="413" marker-end="url(#arrow)"/>
+  <line class="line" x1="696" y1="413" x2="724" y2="413" marker-end="url(#arrow)"/>
+
+  <!-- fan out to the 5 workflows -->
+  <polyline class="line" points="816,450 816,470"/>
+  <line class="line" x1="117" y1="470" x2="825" y2="470"/>
+  <line class="line" x1="117" y1="470" x2="117" y2="488" marker-end="url(#arrow)"/>
+  <line class="line" x1="294" y1="470" x2="294" y2="488" marker-end="url(#arrow)"/>
+  <line class="line" x1="471" y1="470" x2="471" y2="488" marker-end="url(#arrow)"/>
+  <line class="line" x1="648" y1="470" x2="648" y2="488" marker-end="url(#arrow)"/>
+  <line class="line" x1="825" y1="470" x2="825" y2="488" marker-end="url(#arrow)"/>
+
+  <rect class="flow" x="36" y="490" width="162" height="64" rx="8"/>
+  <text class="t" x="117" y="518">One project</text>
+  <text class="s" x="117" y="538">"its lead time?"</text>
+
+  <rect class="flow" x="213" y="490" width="162" height="64" rx="8"/>
+  <text class="t" x="294" y="518">Find / rank</text>
+  <text class="s" x="294" y="538">"which projects…"</text>
+
+  <rect class="flow" x="390" y="490" width="162" height="64" rx="8"/>
+  <text class="t" x="471" y="518">Compare</text>
+  <text class="s" x="471" y="538">"A vs B vs C"</text>
+
+  <rect class="flow" x="567" y="490" width="162" height="64" rx="8"/>
+  <text class="t" x="648" y="518">Report</text>
+  <text class="s" x="648" y="538">6 sections</text>
+
+  <rect class="flow" x="744" y="490" width="162" height="64" rx="8"/>
+  <text class="t" x="825" y="518">Ask back</text>
+  <text class="s" x="825" y="538">"Which project?"</text>
+
+  <!-- the four answering workflows search -->
+  <line class="line" x1="117" y1="554" x2="117" y2="574"/>
+  <line class="line" x1="294" y1="554" x2="294" y2="574"/>
+  <line class="line" x1="471" y1="554" x2="471" y2="574"/>
+  <line class="line" x1="648" y1="554" x2="648" y2="574"/>
+  <line class="line" x1="117" y1="574" x2="648" y2="574"/>
+  <line class="line" x1="336" y1="574" x2="336" y2="592" marker-end="url(#arrow)"/>
+
+  <rect class="py" x="36" y="594" width="600" height="74" rx="8"/>
+  <text class="t" x="336" y="626">Search: meaning + keywords + exact text on every page</text>
+  <text class="s" x="336" y="646">the model may call 3 search tools: at most 4 calls, 7 model steps, 180 s</text>
+
+  <path class="store" d="M726,606 a90,12 0 0 1 180,0 v52 a90,12 0 0 1 -180,0 z"/>
+  <path d="M726,606 a90,12 0 0 0 180,0" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+  <text class="t" x="816" y="642">ChromaDB + SQLite</text>
+  <line class="line" x1="724" y1="631" x2="638" y2="631" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+
+  <line class="line" x1="160" y1="668" x2="160" y2="702" marker-end="url(#arrow)"/>
+
+  <rect class="qwen" x="36" y="704" width="250" height="90" rx="8"/>
+  <text class="t" x="161" y="738">Qwen3 14B reads</text>
+  <text class="s" x="161" y="758">the excerpts and quotes</text>
+  <text class="s" x="161" y="776">its evidence for each claim</text>
+
+  <rect class="py" x="316" y="704" width="320" height="90" rx="8"/>
+  <text class="t" x="476" y="738">Python checks every claim</text>
+  <text class="s" x="476" y="758">the quote is in the excerpt, the numbers match,</text>
+  <text class="s" x="476" y="776">conditions hold ("price &gt; 500,000")</text>
+
+  <rect class="doc" x="666" y="704" width="240" height="90" rx="8"/>
+  <text class="t" x="786" y="738">Answer + citations</text>
+  <text class="s" x="786" y="758">a click opens the PDF</text>
+  <text class="s" x="786" y="776">at the cited page</text>
+
+  <line class="line" x1="286" y1="749" x2="314" y2="749" marker-end="url(#arrow)"/>
+  <line class="line" x1="636" y1="749" x2="664" y2="749" marker-end="url(#arrow)"/>
+  <text class="n" x="316" y="822">A claim that fails is dropped, and the answer says so. Nothing found → "not found", never a guess.</text>
+
+  <!-- legend -->
+  <rect class="qwen" x="36" y="870" width="22" height="16" rx="3"/>
+  <text class="n" x="66" y="883">language model (Qwen3 14B, Ollama)</text>
+  <rect class="py" x="316" y="870" width="22" height="16" rx="3"/>
+  <text class="n" x="346" y="883">Python (rules, search, checks)</text>
+  <rect class="flow" x="566" y="870" width="22" height="16" rx="3"/>
+  <text class="n" x="596" y="883">LangGraph workflow</text>
+  <rect class="store" x="746" y="870" width="22" height="16" rx="3"/>
+  <text class="n" x="776" y="883">local storage</text>
+  <text class="n" x="36" y="912">Everything runs on one PC: no document, question or answer leaves it.</text>
+</svg>
