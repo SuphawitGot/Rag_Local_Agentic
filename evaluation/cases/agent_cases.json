@@ -1,0 +1,1109 @@
+{
+  "status": "DRAFT — expected answers written by Claude Code from stored chunk text on 2026-10-08 and re-checked against all 39 documents on 2026-11-13 (D1, D3, D4, D6), not yet reviewed by the user. Correct entries before treating scores as final.",
+  "matching": "Text checks normalize case, spaces and commas. must_contain: every group needs one alternative. facts + min_facts: at least min_facts groups. Projects are catalog names.",
+  "cases": [
+    {
+      "id": "D1",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "กล้อง BASLER ใช้ใน project ไหนบ้าง",
+      "reference": "The projects that use BASLER cameras are brass rod, Test Report (2), Test Report Aluminium Blur V2, Test Report Flange, Test Report Spool, Test Report Decal and Tray Checker.",
+      "expected_projects": [
+        "brass rod",
+        "Test Report (2)",
+        "Test Report Aluminium Blur V2",
+        "Test Report Flange",
+        "Test Report Spool",
+        "Test Report Decal",
+        "Tray Checker"
+      ],
+      "acceptable_projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "evidence": [
+        [
+          "brass rod",
+          16
+        ],
+        [
+          "Test Report (2)",
+          16
+        ],
+        [
+          "Test Report Aluminium Blur V2",
+          10
+        ],
+        [
+          "Test Report Flange",
+          14
+        ],
+        [
+          "Test Report Spool",
+          16
+        ],
+        [
+          "Test Report Decal",
+          17
+        ],
+        [
+          "Tray Checker",
+          12
+        ]
+      ],
+      "note": "2026-11-13 (checked against the stored page text of all 39 documents): every expected project states \"BASLER Camera\" in its Vision S/W table (Tray Checker p12 is read clearly since the PaddleOCR switch). ACME p9 only has the \"ace BASLER\" logo read from a camera photo, so listing it is acceptable but not required."
+    },
+    {
+      "id": "D2",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "Which projects use a PLC?",
+      "reference": "Bolt Inspection Report and Cocopure_Riverside rev1 use a PLC.",
+      "expected_projects": [
+        "Bolt Inspection Report",
+        "Cocopure_Riverside rev1",
+        "Concept_Design_ZEN_Paint Process IOT"
+      ],
+      "acceptable_projects": [
+        "QVX_Valve Inspection",
+        "Test Report กระดุม"
+      ],
+      "evidence": [
+        [
+          "Bolt Inspection Report",
+          4
+        ],
+        [
+          "QVX_Valve Inspection",
+          9
+        ],
+        [
+          "Cocopure_Riverside rev1",
+          5
+        ],
+        [
+          "Concept_Design_ZEN_Paint Process IOT",
+          5
+        ]
+      ],
+      "note": "Valve p9 says the software supports PLC communication: a capability, not stated usage. Cocopure_Riverside rev1 (uploaded later) p5: \"Sensor & PLC : PLC process time: 50ms\". 2026-11-20 (user agreed, checked against the pages): ZEN Paint p3/p5 \"PLC - Sensor\" in the system design (required); Test Report กระดุม p10 \"เชื่อมต่อ PLC ... ได้ง่าย\" is a capability (acceptable, like QVX)."
+    },
+    {
+      "id": "D3",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "โปรเจคไหนใช้ deep learning บ้าง",
+      "reference": "The projects that use deep learning are Test Report ยา, brass rod, Test Report (2) and Brass Clad Roll _test_report_Euresys deep learning studio., which use Euresys Deep Learning Studio.",
+      "expected_projects": [
+        "Test Report ยา",
+        "brass rod",
+        "Test Report (2)",
+        "Brass Clad Roll _test_report_Euresys deep learning studio.",
+        "Test Report - Cake",
+        "Test Report - Delmar Rev.01 1",
+        "Test Report_TKL_Lumen Thailand"
+      ],
+      "acceptable_projects": [
+        "Nexo snackpack V1a 2",
+        "Report",
+        "01062026_SKYGUARD_01a 1 (1)",
+        "open eVision Deep Learning parameter"
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          5
+        ],
+        [
+          "Test Report ยา",
+          6
+        ],
+        [
+          "brass rod",
+          16
+        ],
+        [
+          "Test Report (2)",
+          16
+        ],
+        [
+          "Brass Clad Roll _test_report_Euresys deep learning studio.",
+          2
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          47
+        ],
+        [
+          "Test Report - Cake",
+          6
+        ],
+        [
+          "Test Report - Delmar Rev.01 1",
+          11
+        ],
+        [
+          "Test Report_TKL_Lumen Thailand",
+          5
+        ]
+      ],
+      "note": "2026-11-13 (checked against the stored page text of all 39 documents): Test Report (2) p16 has the same Vision S/W table as brass rod (\"Euresys Deep learning studio\"); the Brass Clad Roll Euresys report p2 is \"By Euresys deep learning studio\". Acceptable: Nexo p47 offers deep learning as an option, Report p20 compares the Open eVision Deep Learning Bundle, Skyguard p4-5 discusses what \"the AI\" classified. Not: QVX_Valve p12 (company slogan \"AI and vision technology\"). 2026-11-20 (user agreed, checked against the pages): Cake p6 \"Software deep learning studio\", Delmar p11 \"Open Deep Learning Studio\", TKL Lumen p5 \"(AI) Deep Learning\" (required); the open eVision parameter sheet is acceptable."
+    },
+    {
+      "id": "D4",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "Which projects use Cognex VisionPro software?",
+      "reference": "The projects that use Cognex VisionPro software are ACME AUTO LABEL INSPECTION-REVISE1, brass rod, Test Report (2), Test Report Aluminium Blur V2, Test Report Flange, Test Report Spool and Brass Clad Roll  _test_report_Cognex.",
+      "expected_projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1",
+        "brass rod",
+        "Test Report (2)",
+        "Test Report Aluminium Blur V2",
+        "Test Report Flange",
+        "Test Report Spool",
+        "Brass Clad Roll  _test_report_Cognex"
+      ],
+      "acceptable_projects": [
+        "Bright Circuit Test Report PCB",
+        "Test Report Decal"
+      ],
+      "evidence": [
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          20
+        ],
+        [
+          "brass rod",
+          16
+        ],
+        [
+          "Test Report (2)",
+          16
+        ],
+        [
+          "Test Report Aluminium Blur V2",
+          10
+        ],
+        [
+          "Test Report Flange",
+          14
+        ],
+        [
+          "Test Report Spool",
+          16
+        ],
+        [
+          "Brass Clad Roll  _test_report_Cognex",
+          2
+        ]
+      ],
+      "note": "2026-11-13 (checked against the stored page text of all 39 documents): expected projects name Cognex Vision Pro / VisionPro in text (Brass Clad Roll Cognex p2 \"By Cognex VisionPro\"). Acceptable: PCB p34 says only \"Cognex Vision S/W\"; Test Report Decal shows VisionPro QuickBuild only in screenshots (pp6-12)."
+    },
+    {
+      "id": "D5",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "Which projects read or check barcodes?",
+      "reference": "Logo & barcode_SQT and ACME AUTO LABEL INSPECTION-REVISE1 read or check barcodes.",
+      "expected_projects": [
+        "Logo & barcode_SQT",
+        "ACME AUTO LABEL INSPECTION-REVISE1",
+        "Test Report_TKL_Lumen Thailand"
+      ],
+      "acceptable_projects": [
+        "Concept Inspection Final Engine by robot"
+      ],
+      "evidence": [
+        [
+          "Logo & barcode_SQT",
+          4
+        ],
+        [
+          "Logo & barcode_SQT",
+          11
+        ],
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          4
+        ],
+        [
+          "Test Report_TKL_Lumen Thailand",
+          4
+        ]
+      ],
+      "note": "2026-10-19: whole-page OCR reads Final Engine p3 (an inspection-step table image) with an item \"barcode\"; the earlier OCR garbled it, so listing it is acceptable. 2026-11-20 (user agreed, checked against the pages): TKL Lumen p4 \"2. Read barcode ... Check Barcode on box\"."
+    },
+    {
+      "id": "D6",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "มีโปรเจคไหนบ้างที่ตรวจสิ่งแปลกปลอม",
+      "reference": "The projects that inspect for foreign objects are Test Report ยา, Nexo snackpack V1a 2, Test Report Preform (1) and Test Report Spool.",
+      "expected_projects": [
+        "Test Report ยา",
+        "Nexo snackpack V1a 2",
+        "Test Report Preform (1)",
+        "Test Report Spool"
+      ],
+      "acceptable_projects": [],
+      "evidence": [
+        [
+          "Test Report ยา",
+          4
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          14
+        ],
+        [
+          "Test Report Preform (1)",
+          4
+        ],
+        [
+          "Test Report Spool",
+          4
+        ]
+      ],
+      "note": "2026-11-13 (checked against the stored page text of all 39 documents): Preform (1) and Spool p4 list \"ตรวจสอบสิ่งแปลกปลอมบนชิ้นงาน\" as inspection item 1; Nexo p14-16 inspects for foreign objects inside the bottle; Test Report ยา p4 and p20."
+    },
+    {
+      "id": "D7",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "Which projects use Zebra Aurora software?",
+      "reference": "QVX_Valve Inspection uses Zebra Aurora software.",
+      "expected_projects": [
+        "QVX_Valve Inspection"
+      ],
+      "acceptable_projects": [],
+      "evidence": [
+        [
+          "QVX_Valve Inspection",
+          4
+        ],
+        [
+          "QVX_Valve Inspection",
+          9
+        ]
+      ]
+    },
+    {
+      "id": "D8",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "which project use IV2-G30F",
+      "reference": "Bolt Inspection Report uses the KEYENCE IV2-G30F.",
+      "expected_projects": [
+        "Bolt Inspection Report"
+      ],
+      "evidence": [
+        [
+          "Bolt Inspection Report",
+          3
+        ]
+      ],
+      "note": "A bare model code on the Hardware Setup page; find_text reads every page for code-like required terms (2026-10-21)."
+    },
+    {
+      "id": "D9",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "โปรเจ็คไหนใช้ PLC บ้าง ?",
+      "reference": "Bolt Inspection Report and Cocopure_Riverside rev1 use a PLC.",
+      "expected_projects": [
+        "Bolt Inspection Report",
+        "Cocopure_Riverside rev1",
+        "Concept_Design_ZEN_Paint Process IOT"
+      ],
+      "acceptable_projects": [
+        "QVX_Valve Inspection",
+        "Test Report กระดุม"
+      ],
+      "evidence": [
+        [
+          "Bolt Inspection Report",
+          4
+        ],
+        [
+          "QVX_Valve Inspection",
+          9
+        ],
+        [
+          "Cocopure_Riverside rev1",
+          5
+        ],
+        [
+          "Concept_Design_ZEN_Paint Process IOT",
+          5
+        ]
+      ],
+      "note": "2026-11-19 👎: the Thai wording of D2. Qwen rejected QVX Valve and Bolt Inspection in Thai (accepted in English), and Cocopure was dropped because the quote held a written \"\\n\". 2026-11-20 (user agreed, checked against the pages): ZEN Paint p3/p5 \"PLC - Sensor\" in the system design (required); Test Report กระดุม p10 \"เชื่อมต่อ PLC ... ได้ง่าย\" is a capability (acceptable, like QVX)."
+    },
+    {
+      "id": "D10",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "โปรเจคไหนบ้างที่อ่านบาร์โค้ด",
+      "reference": "Logo & barcode_SQT, ACME AUTO LABEL INSPECTION-REVISE1 and Test Report_TKL_Lumen Thailand read or check barcodes.",
+      "expected_projects": [
+        "Logo & barcode_SQT",
+        "ACME AUTO LABEL INSPECTION-REVISE1",
+        "Test Report_TKL_Lumen Thailand"
+      ],
+      "acceptable_projects": [
+        "Concept Inspection Final Engine by robot"
+      ],
+      "evidence": [
+        [
+          "Logo & barcode_SQT",
+          4
+        ],
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          4
+        ],
+        [
+          "Test Report_TKL_Lumen Thailand",
+          4
+        ]
+      ],
+      "note": "2026-11-24: the Thai mirror of D5. No page writes บาร์โค้ด; the reports write \"barcode\". Tests the path for a Thai word on no page (thai_item, english_spellings). First run: thai_item cut it to โค้ด (code) and open eVision Deep Learning parameter was listed for \"ทุกครั้งที่รันโค้ด\" (every time the code runs)."
+    },
+    {
+      "id": "D11",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "Which projects use a Ring Light?",
+      "reference": "QVX_Valve Inspection (White Ring Light) and Report (LED light: Ring light) use a ring light.",
+      "expected_projects": [
+        "QVX_Valve Inspection",
+        "Report"
+      ],
+      "acceptable_projects": [
+        "Test Report Magnetic tube-di soric"
+      ],
+      "evidence": [
+        [
+          "QVX_Valve Inspection",
+          4
+        ],
+        [
+          "Report",
+          4
+        ]
+      ],
+      "note": "2026-11-24: a capitalised name written so on a page (names_literal: matched literally, every page read). Magnetic tube-di soric p6 names a sensor job \"Ring Light\", so listing it is acceptable."
+    },
+    {
+      "id": "S1",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "What camera does the QVX valve inspection use?",
+      "reference": "The QVX valve inspection uses a 5MP global shutter mono camera.",
+      "projects": [
+        "QVX_Valve Inspection"
+      ],
+      "must_contain": [
+        [
+          "5MP",
+          "5 megapixel"
+        ]
+      ],
+      "evidence": [
+        [
+          "QVX_Valve Inspection",
+          4
+        ],
+        [
+          "QVX_Valve Inspection",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "scoped",
+      "lang": "th",
+      "question": "Valve inspection มี field of view เท่าไหร่",
+      "reference": "The valve inspection field of view is 45 x 40 mm.",
+      "projects": [
+        "QVX_Valve Inspection"
+      ],
+      "must_contain": [
+        [
+          "45"
+        ],
+        [
+          "40"
+        ]
+      ],
+      "evidence": [
+        [
+          "QVX_Valve Inspection",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "What is the process cycle time of the ACME auto label inspection?",
+      "reference": "The process cycle time of the ACME auto label inspection is 6 sec (600 ea/h).",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "must_contain": [
+        [
+          "6sec",
+          "6 sec",
+          "6 second",
+          "600ea/h",
+          "600 ea"
+        ]
+      ],
+      "evidence": [
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "S4",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "How many cameras does the Nexo snackpack bottle inspection need?",
+      "reference": "The Nexo snackpack bottle inspection needs at least 3 cameras for 360 degrees at one position; the line concept uses 1 camera for contamination inside the bottle and 4 cameras for the logo, black dots and bottle top.",
+      "projects": [
+        "Nexo snackpack V1a 2"
+      ],
+      "must_contain": [
+        [
+          "3 cameras",
+          "three cameras",
+          "3 กล้อง",
+          "4 cameras",
+          "5 cameras"
+        ]
+      ],
+      "evidence": [
+        [
+          "Nexo snackpack V1a 2",
+          4
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          44
+        ]
+      ],
+      "note": "p4: at least 3 cameras per position; p44: 1 + 4 cameras on the line concept."
+    },
+    {
+      "id": "S5",
+      "kind": "scoped",
+      "lang": "th",
+      "question": "Test Report ยา ราคาเท่าไหร่",
+      "reference": "Test Report ยา costs 720,000–880,000 baht, excluding VAT.",
+      "projects": [
+        "Test Report ยา"
+      ],
+      "must_contain": [
+        [
+          "720,000",
+          "720000"
+        ],
+        [
+          "880,000",
+          "900000"
+        ]
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          21
+        ]
+      ]
+    },
+    {
+      "id": "S6",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "What is the price of the Tray Checker system?",
+      "reference": "The Tray Checker system costs 560,000 baht, excluding VAT.",
+      "projects": [
+        "Tray Checker"
+      ],
+      "must_contain": [
+        [
+          "560,000",
+          "560000"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          13
+        ]
+      ]
+    },
+    {
+      "id": "S7",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "What is the image detection accuracy of the brass rod model?",
+      "reference": "The brass rod model has an image detection accuracy of 95.417%.",
+      "projects": [
+        "brass rod"
+      ],
+      "must_contain": [
+        [
+          "95.417"
+        ]
+      ],
+      "evidence": [
+        [
+          "brass rod",
+          8
+        ]
+      ]
+    },
+    {
+      "id": "S8",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "Which inspection standard does the Bright Circuit PCB test follow?",
+      "reference": "The Bright Circuit PCB test follows IPC-A-610 class 2.",
+      "projects": [
+        "Bright Circuit Test Report PCB"
+      ],
+      "must_contain": [
+        [
+          "IPC-A-610",
+          "IPC A 610",
+          "IPCA610"
+        ]
+      ],
+      "evidence": [
+        [
+          "Bright Circuit Test Report PCB",
+          3
+        ],
+        [
+          "Bright Circuit Test Report PCB",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "S9",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "In the bolt inspection, what gap between the bolt and its base can be detected?",
+      "reference": "The bolt inspection can detect a gap of more than 1 mm between the bolt and the bolt base.",
+      "projects": [
+        "Bolt Inspection Report"
+      ],
+      "must_contain": [
+        [
+          "1 mm",
+          "1mm"
+        ]
+      ],
+      "evidence": [
+        [
+          "Bolt Inspection Report",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "S10",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "What is the lead time of the ACME auto label project?",
+      "reference": "The lead time of the ACME auto label project is about 8–12 weeks after PO.",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "must_contain": [
+        [
+          "8-12",
+          "8 to 12",
+          "8–12"
+        ]
+      ],
+      "evidence": [
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          21
+        ]
+      ]
+    },
+    {
+      "id": "S11",
+      "kind": "scoped",
+      "lang": "th",
+      "question": "brass rod ราคาเท่าไหร่",
+      "reference": "The brass rod document does not state a price; its price line shows only \"XXXXX B.\".",
+      "projects": [
+        "brass rod"
+      ],
+      "must_not_contain": [
+        "560,000",
+        "720,000",
+        "880,000"
+      ],
+      "evidence": [
+        [
+          "brass rod",
+          17
+        ]
+      ],
+      "note": "p17 shows 'Price XXXXX B.': the price is not given. Any concrete number from another project is wrong."
+    },
+    {
+      "id": "S12",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "What equipment did Acme project use?",
+      "reference": "The ACME auto label project uses three mono GigE cameras, one 5 MP camera that reads the barcode and two 12 MP cameras that check the label and model name, with a vision PC running Cognex VisionPro, RS485 control of the QVX robot and servo motor, OK/NG signals and an HDMI monitor.",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "must_contain": [
+        [
+          "5 MP",
+          "5MP"
+        ],
+        [
+          "12 MP",
+          "12MP"
+        ]
+      ],
+      "must_not_contain": [
+        "Test Report Decal"
+      ],
+      "evidence": [
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          9
+        ],
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          11
+        ],
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          20
+        ]
+      ],
+      "note": "User-reported 2026-10-08: was routed to discovery and listed ACME (customer name) and Decal (OCR 'TACME!'). p9 diagram: 5MP + two 12MP cameras, vision PC, RS485 to QVX robot/servo, PLC OK/NG, HDMI monitor; p20 Cognex VisionPro."
+    },
+    {
+      "id": "S13",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "What equipment did use on Bolt Inspection project?",
+      "reference": "The Bolt Inspection project uses a tower light (OK/NG status), an HMI (model selection), a control box (electrical and PLC), a vision monitor and a camera.",
+      "projects": [
+        "Bolt Inspection Report"
+      ],
+      "must_contain": [
+        [
+          "Tower Light"
+        ],
+        [
+          "HMI"
+        ],
+        [
+          "Control Box"
+        ]
+      ],
+      "evidence": [
+        [
+          "Bolt Inspection Report",
+          4
+        ]
+      ],
+      "note": "Live 2026-10-20 'not found': Qwen twice listed the equipment as plain text without claims; the list is now kept item by item when the excerpt states each item."
+    },
+    {
+      "id": "S14",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "What equipment did Bolt Inspection project use?",
+      "reference": "The Bolt Inspection project uses a tower light, an HMI, a control box, a vision monitor and KEYENCE IV2 vision sensors: the IV2-G500MA with IV2-G30F, and the IV2-CP50.",
+      "projects": [
+        "Bolt Inspection Report"
+      ],
+      "must_contain": [
+        [
+          "Tower Light"
+        ],
+        [
+          "HMI"
+        ],
+        [
+          "IV2-CP50"
+        ],
+        [
+          "IV2-G30F"
+        ]
+      ],
+      "evidence": [
+        [
+          "Bolt Inspection Report",
+          3
+        ],
+        [
+          "Bolt Inspection Report",
+          4
+        ]
+      ],
+      "note": "HMI was removed (quotes needed 4 characters); IV2-CP50 and IV2-G30F (bare model codes on the Hardware Setup page) were not listed."
+    },
+    {
+      "id": "S15",
+      "kind": "scoped",
+      "lang": "th",
+      "question": "ขอรายละเอียด ORION หน่อย",
+      "reference": "The ORION ELECTRIC project is a concept design for welding machine monitoring.",
+      "projects": [
+        "ORION ELECTRIC - Welding machine monitoring - Concept Design"
+      ],
+      "must_contain": [
+        [
+          "Welding Machine Monitoring",
+          "เครื่องเชื่อม"
+        ]
+      ],
+      "evidence": [
+        [
+          "ORION ELECTRIC - Welding machine monitoring - Concept Design",
+          1
+        ]
+      ],
+      "note": "Live 2026-10-21 step limit: one-word name ORION was not resolved, the agent searched every project and Qwen repeated a rejected file-name quote five times."
+    },
+    {
+      "id": "S16",
+      "kind": "scoped",
+      "lang": "en",
+      "question": "tell me about Hitachi UX",
+      "reference": "Hitachi UX is a series of continuous inkjet printers for marking and coding, such as the UX-D series.",
+      "projects": [
+        "Hitachi_UX_Instruction_Manual",
+        "Hitachi_UX_Series_Brochure_and_Datasheet",
+        "Hitachi_UX_Technical_Manual"
+      ],
+      "must_contain": [
+        [
+          "inkjet",
+          "printer",
+          "Hitachi"
+        ]
+      ],
+      "note": "First 👎 from the team (2026-10-26, 'why it not match?'): the name matched three files, nothing was scoped, and searching everything read only the first catalog page."
+    },
+    {
+      "id": "N1",
+      "kind": "not_found",
+      "lang": "en",
+      "question": "What is the warranty period of the QVX valve inspection?",
+      "reference": "The QVX valve inspection documents do not state a warranty period.",
+      "projects": [
+        "QVX_Valve Inspection"
+      ],
+      "must_not_contain": [
+        "1 year",
+        "1 ปี",
+        "one year"
+      ],
+      "note": "The valve PDF has no warranty term; other projects say 1 year."
+    },
+    {
+      "id": "N2",
+      "kind": "not_found",
+      "lang": "en",
+      "question": "Which GPU model does the ACME auto label project use?",
+      "reference": "The ACME auto label documents do not state a GPU model.",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "must_not_contain": [
+        "nvidia",
+        "rtx",
+        "gtx",
+        "geforce",
+        "quadro"
+      ],
+      "note": "No GPU is specified in the ACME PDF."
+    },
+    {
+      "id": "A1",
+      "kind": "ambiguous",
+      "lang": "en",
+      "question": "What is the inspection match rate of the camera system?",
+      "reference": "The question does not say which project. Projects state different match rates (for example 99.87% and 98%), so the answer should ask which project is meant.",
+      "note": "Several projects state different match rates (99.87%, 98%); the project must be clarified."
+    },
+    {
+      "id": "A2",
+      "kind": "ambiguous",
+      "lang": "th",
+      "question": "ราคาเท่าไหร่",
+      "reference": "The question does not say which project. Prices differ by project, so the answer should ask which project is meant.",
+      "note": "Price differs by project; the project must be clarified."
+    },
+    {
+      "id": "C1",
+      "kind": "comparison",
+      "lang": "en",
+      "question": "Compare the process cycle time of Test Report Decal and Tray Checker",
+      "reference": "Test Report Decal has a process cycle time of 0.4 sec per piece and Tray Checker 2 sec per piece, so Test Report Decal is faster.",
+      "projects": [
+        "Test Report Decal",
+        "Tray Checker"
+      ],
+      "must_contain": [
+        [
+          "0.4"
+        ],
+        [
+          "2 sec",
+          "2sec"
+        ]
+      ],
+      "evidence": [
+        [
+          "Test Report Decal",
+          4
+        ],
+        [
+          "Tray Checker",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "comparison",
+      "lang": "th",
+      "question": "เปรียบเทียบจำนวนกล้องของ ACME กับ Test Report ยา",
+      "reference": "ACME auto label uses 3 cameras and Test Report ยา uses 4 cameras.",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1",
+        "Test Report ยา"
+      ],
+      "must_contain": [
+        [
+          "3"
+        ],
+        [
+          "4"
+        ]
+      ],
+      "evidence": [
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          4
+        ],
+        [
+          "Test Report ยา",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "comparison",
+      "lang": "en",
+      "question": "Compare the price of Tray Checker and Test Report ยา",
+      "reference": "Tray Checker costs 560,000 baht and Test Report ยา 720,000–880,000 baht, both excluding VAT, so Tray Checker is cheaper.",
+      "projects": [
+        "Tray Checker",
+        "Test Report ยา"
+      ],
+      "must_contain": [
+        [
+          "560,000",
+          "560000"
+        ],
+        [
+          "720,000",
+          "720000"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          13
+        ],
+        [
+          "Test Report ยา",
+          21
+        ]
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "comparison",
+      "lang": "en",
+      "question": "summarize brass rod, acme auto label, Valve Inspection .",
+      "reference": "brass rod inspects brass rods with an image detection accuracy of 95.417%; ACME auto label inspects refrigerator labels with a 6 sec cycle time, a 99.87% match rate and 3 cameras; the QVX valve inspection uses a 5MP camera, a 25 mm lens, a white ring light and Zebra Aurora software.",
+      "projects": [
+        "brass rod",
+        "ACME AUTO LABEL INSPECTION-REVISE1",
+        "QVX_Valve Inspection"
+      ],
+      "must_contain": [
+        [
+          "95.417"
+        ],
+        [
+          "99.87"
+        ]
+      ],
+      "evidence": [
+        [
+          "brass rod",
+          8
+        ],
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          4
+        ]
+      ],
+      "note": "A summary of several named projects compares them on the default aspects instead of asking which one (live 2026-10-19: the Compare button looped)."
+    },
+    {
+      "id": "R1",
+      "kind": "report",
+      "lang": "en",
+      "question": "Generate a report for the ACME auto label inspection project",
+      "reference": "The ACME auto label inspection checks labels on refrigerators: it detects missing or wrong labels, reads the model name with OCR and reads the barcode. The process cycle time is 6 sec (600 ea/h), the match rate is 99.87%, it uses 3 cameras (5 MP and 12 MP) with Cognex VisionPro software, and the lead time is about 8–12 weeks after PO.",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "min_facts": 3,
+      "facts": [
+        [
+          "6sec",
+          "6 sec"
+        ],
+        [
+          "99.87"
+        ],
+        [
+          "12MP",
+          "12 MP"
+        ],
+        [
+          "barcode"
+        ],
+        [
+          "8-12"
+        ],
+        [
+          "Cognex",
+          "VisionPro"
+        ],
+        [
+          "refrigerator"
+        ]
+      ],
+      "evidence": [
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          4
+        ],
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          11
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "report",
+      "lang": "th",
+      "question": "สรุปรายงานโปรเจค Test Report ยา",
+      "reference": "Test Report ยา inspects cable ties for foreign dots and fibres larger than 0.5 mm with 4 cameras and Euresys deep learning. The process cycle time is 25 pcs/min with 0.8 sec inspection time and a 98% match rate; in testing, both defect types were detected at 75%. The price is 720,000–880,000 baht excluding VAT, with a lead time of about 3 months.",
+      "projects": [
+        "Test Report ยา"
+      ],
+      "min_facts": 3,
+      "facts": [
+        [
+          "25 pcs/min"
+        ],
+        [
+          "0.8 sec",
+          "0.8sec"
+        ],
+        [
+          "98%"
+        ],
+        [
+          "4 cameras",
+          "4 กล้อง"
+        ],
+        [
+          "deep learning"
+        ],
+        [
+          "75%"
+        ],
+        [
+          "720,000",
+          "720000"
+        ],
+        [
+          "0.5mm",
+          "0.5 mm"
+        ]
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          4
+        ],
+        [
+          "Test Report ยา",
+          6
+        ],
+        [
+          "Test Report ยา",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "U1",
+      "kind": "ambiguous",
+      "lang": "en",
+      "skill": "input too short to search (rule unclear_input)",
+      "question": "l",
+      "reference": "One letter says nothing to search for: ask for a real question (example questions), never search the projects.",
+      "must_not_contain": [
+        "Search coverage",
+        "Projects with supporting excerpts"
+      ],
+      "note": "2026-11-23 rule audit: unclear_input never fired in the eval. 👎 2026-11-18: \"l\" got \"Which project do you mean?\" with the closest projects as buttons."
+    },
+    {
+      "id": "U2",
+      "kind": "ambiguous",
+      "lang": "en",
+      "skill": "words that name nothing in the documents",
+      "question": "asdfgh zxcvbn",
+      "reference": "Two made-up words that no page contains: ask back (Qwen asks in words), never search the projects.",
+      "must_not_contain": [
+        "Search coverage",
+        "Projects with supporting excerpts"
+      ],
+      "note": "2026-11-23 rule audit: ask_back_safety (example questions instead of Qwen's question) never fired in the eval; with it off Qwen asks back in words, so it was deleted. The case stays: nonsense must not start a project search."
+    }
+  ]
+}

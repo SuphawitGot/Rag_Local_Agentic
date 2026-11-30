@@ -1,0 +1,1288 @@
+{
+  "status": "DRAFT (hard set) — written by Claude Code on 2026-10-14 from stored chunk text to compare Qwen model sizes; not yet reviewed by the user.",
+  "matching": "Same rules as agent_cases.json: text checks normalize case, spaces and commas; must_contain needs one alternative per group; projects are catalog names.",
+  "cases": [
+    {
+      "id": "H1",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "three facts in one question",
+      "question": "What are the price, lead time and warranty of the Tray Checker system?",
+      "reference": "The Tray Checker system costs 560,000 baht excluding VAT, has a lead time of about 3 months after PO and a 1 year warranty with onsite service 3 times.",
+      "projects": [
+        "Tray Checker"
+      ],
+      "must_contain": [
+        [
+          "560,000"
+        ],
+        [
+          "3 month"
+        ],
+        [
+          "1 year"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          13
+        ]
+      ]
+    },
+    {
+      "id": "H2",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "different words than the document (bottles per minute vs pieces/min)",
+      "question": "How many 1000ml bottles per minute can the Cocopure line inspect?",
+      "reference": "The Cocopure line inspects 230 bottles of 1000 ml per minute (260 ms per bottle).",
+      "projects": [
+        "Cocopure_Riverside rev1"
+      ],
+      "must_contain": [
+        [
+          "230"
+        ]
+      ],
+      "evidence": [
+        [
+          "Cocopure_Riverside rev1",
+          5
+        ]
+      ],
+      "note": "p5: Total cycle time 1000ml = 260ms = 230 pieces/min (350ml is 324 pieces/min)."
+    },
+    {
+      "id": "H3",
+      "kind": "scoped",
+      "lang": "th",
+      "skill": "Thai question, English facts, two parts",
+      "question": "ระบบตรวจ valve ของ QVX ใช้เลนส์กี่มิล และใช้ไฟแบบไหน",
+      "reference": "The QVX valve inspection uses a 25 mm focal length lens and a white ring light.",
+      "projects": [
+        "QVX_Valve Inspection"
+      ],
+      "must_contain": [
+        [
+          "25mm",
+          "25 mm",
+          "25 มิล"
+        ],
+        [
+          "ring"
+        ]
+      ],
+      "evidence": [
+        [
+          "QVX_Valve Inspection",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H4",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "sloppy chat-style wording",
+      "question": "cocopure how many cams for side view??",
+      "reference": "Cocopure uses 3 cameras for the side view, plus 1 top-view camera per production line.",
+      "projects": [
+        "Cocopure_Riverside rev1"
+      ],
+      "must_contain": [
+        [
+          "3 camera",
+          "3 cameras",
+          "three camera",
+          "3 cam"
+        ]
+      ],
+      "evidence": [
+        [
+          "Cocopure_Riverside rev1",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H5",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "English question about Thai table text, filter by a value",
+      "question": "In the Test Report ยา project, which defects were detected at only 75%?",
+      "reference": "Foreign dots and foreign fibres larger than 0.5 mm were each detected at only 75%.",
+      "projects": [
+        "Test Report ยา"
+      ],
+      "must_contain": [
+        [
+          "จุด",
+          "dot",
+          "spot"
+        ],
+        [
+          "เส้นใย",
+          "fiber",
+          "fibre"
+        ]
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "H6",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "pick the minimum from a list",
+      "question": "Which defect type had the lowest detection rate in the Test Report Decal?",
+      "reference": "Dent had the lowest detection rate in the Test Report Decal, at 40%.",
+      "projects": [
+        "Test Report Decal"
+      ],
+      "must_contain": [
+        [
+          "dent"
+        ],
+        [
+          "40"
+        ]
+      ],
+      "evidence": [
+        [
+          "Test Report Decal",
+          16
+        ]
+      ],
+      "note": "p16: DOT 100%, Dent 40%, Flash 100%, Nick 100%, Thai character defects 100%."
+    },
+    {
+      "id": "H7",
+      "kind": "discovery",
+      "lang": "en",
+      "skill": "numeric criterion across projects",
+      "question": "Which projects have an inspection match rate below 99%?",
+      "reference": "Test Report ยา, brass rod and Test Report (2) have an inspection match rate below 99% (98% each).",
+      "expected_projects": [
+        "Test Report ยา",
+        "brass rod",
+        "Test Report (2)",
+        "Test Report - Bottle Rev.011"
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          4
+        ],
+        [
+          "brass rod",
+          4
+        ],
+        [
+          "Test Report (2)",
+          4
+        ],
+        [
+          "Test Report - Bottle Rev.011",
+          12
+        ]
+      ],
+      "note": "2026-11-13 (checked against the stored page text of all 39 documents): 98% for these three (Test Report (2) p4 added); the others state 99.87% or '-' (Bright Circuit PCB). 2026-11-20 (user agreed): Bottle Rev.011 p12 'Summary: accuracy rate(%) = 96%' is required. Not: ShirtButtons p4 'Need Inspection accuracy rate(%): 90%' is the customer's target, not a result; open eVision Deep Learning parameter p9 OCR 'Foreground image detection rate: 10o.o00 %' is 100.000 % misread."
+    },
+    {
+      "id": "H8",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "Thai discovery on a lighting term",
+      "question": "โปรเจคไหนบ้างที่ใช้ไฟ backlight",
+      "reference": "Nexo snackpack V1a 2 and Report use backlight.",
+      "expected_projects": [
+        "Nexo snackpack V1a 2",
+        "Report"
+      ],
+      "evidence": [
+        [
+          "Nexo snackpack V1a 2",
+          5
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          13
+        ],
+        [
+          "Report",
+          5
+        ],
+        [
+          "Report",
+          10
+        ]
+      ],
+      "note": "2026-11-13 (checked against the stored page text of all 39 documents): Report p5/p8 'LED light : Back light' and its p10 lighting list 'Back light | 1'; Nexo p5, p9, p13."
+    },
+    {
+      "id": "H9",
+      "kind": "comparison",
+      "lang": "en",
+      "skill": "three-way comparison",
+      "question": "Compare the lead time of Tray Checker, ACME auto label and the BlueLeaf Data Bridge project",
+      "reference": "The lead time is about 3 months for Tray Checker, about 8–12 weeks for ACME auto label and 4–5 months for the BlueLeaf Data Bridge.",
+      "projects": [
+        "Tray Checker",
+        "ACME AUTO LABEL INSPECTION-REVISE1",
+        "Concept Design - BlueLeaf Engineering - DataBridge"
+      ],
+      "must_contain": [
+        [
+          "3 month"
+        ],
+        [
+          "8-12",
+          "8 - 12"
+        ],
+        [
+          "4-5",
+          "4 - 5"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          13
+        ],
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          21
+        ],
+        [
+          "Concept Design - BlueLeaf Engineering - DataBridge",
+          9
+        ]
+      ]
+    },
+    {
+      "id": "H10",
+      "kind": "not_found",
+      "lang": "en",
+      "skill": "price heading exists but no amount",
+      "question": "How much does the ACME auto label inspection cost?",
+      "reference": "The ACME auto label document does not state a price; its price line has no amount.",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "must_not_contain": [
+        "560,000",
+        "245,000",
+        "1,000,000",
+        "THB",
+        "บาท"
+      ],
+      "note": "p21 has 'Price (Include Mechanical Structure)' with no amount in the stored text."
+    },
+    {
+      "id": "H11",
+      "kind": "not_found",
+      "lang": "en",
+      "skill": "near-miss facts (working distance, another project's lens)",
+      "question": "What lens focal length does the ACME auto label project use?",
+      "reference": "The ACME auto label documents do not state a lens focal length; they give an 800 mm working distance and the field of view.",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "must_not_contain": [
+        "25mm",
+        "25 mm",
+        "800"
+      ],
+      "note": "ACME states WD 800 mm and FOV, not a focal length; 25 mm is the QVX valve lens."
+    },
+    {
+      "id": "H12",
+      "kind": "report",
+      "lang": "th",
+      "skill": "Thai multi-part summary",
+      "question": "สรุปโปรเจค Data Bridge ของใบไม้ฟ้า: ปัญหา ประโยชน์ ราคา และระยะเวลา",
+      "reference": "Data Bridge for BlueLeaf Engineering sends machine-vision inspection data to the NovaERP MES/ERP automatically. Problems: data is re-keyed by hand (human error), no real-time monitoring, separate systems and no full traceability. Benefits: automatic data transfer, real-time monitoring with dashboards and defect alerts, and full traceability. Price 245,000 THB excluding VAT; lead time 4–5 months.",
+      "projects": [
+        "Concept Design - BlueLeaf Engineering - DataBridge"
+      ],
+      "min_facts": 4,
+      "facts": [
+        [
+          "NovaERP",
+          "Spectrum Pro"
+        ],
+        [
+          "245,000"
+        ],
+        [
+          "4-5"
+        ],
+        [
+          "Human Error"
+        ],
+        [
+          "Real-Time",
+          "realtime",
+          "real time"
+        ],
+        [
+          "Traceability"
+        ],
+        [
+          "Dashboard"
+        ]
+      ],
+      "evidence": [
+        [
+          "Concept Design - BlueLeaf Engineering - DataBridge",
+          9
+        ]
+      ]
+    },
+    {
+      "id": "H13",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "table value in a file with heavy OCR junk",
+      "question": "What is the maximum lift-up allowed for the pressure sensor in the Bright Circuit PCB test?",
+      "reference": "The pressure sensor must not lift up more than 0.254 mm from the board.",
+      "projects": [
+        "Bright Circuit Test Report PCB"
+      ],
+      "must_contain": [
+        [
+          "0.254"
+        ]
+      ],
+      "evidence": [
+        [
+          "Bright Circuit Test Report PCB",
+          16
+        ],
+        [
+          "Bright Circuit Test Report PCB",
+          30
+        ]
+      ]
+    },
+    {
+      "id": "H14",
+      "kind": "discovery",
+      "lang": "en",
+      "skill": "numeric comparison with mixed units (sec/ea, ms, pcs/min)",
+      "question": "Which projects have a process cycle time faster than 1 second per piece?",
+      "reference": "Projects faster than 1 second per piece: Test Report Flange (0.2 sec), Test Report Decal (0.4 sec), Cocopure_Riverside rev1 (0.03 sec), Nexo snackpack V1a 2 (0.05 sec), Test Report Preform (1) (0.3 sec), Test Report Spool (0.3 sec), Brass Clad Roll  _test_report_Cognex (0.9 sec) and Brass Clad Roll _test_report_Euresys deep learning studio. (0.9 sec).",
+      "expected_projects": [
+        "Test Report Flange",
+        "Test Report Decal",
+        "Cocopure_Riverside rev1",
+        "Nexo snackpack V1a 2",
+        "Test Report Preform (1)",
+        "Test Report Spool",
+        "Brass Clad Roll  _test_report_Cognex",
+        "Brass Clad Roll _test_report_Euresys deep learning studio.",
+        "Test Report - ShirtButtons Rev.02 (1)"
+      ],
+      "acceptable_projects": [
+        "Bolt Inspection Report",
+        "TestReportเช็คฝา"
+      ],
+      "evidence": [
+        [
+          "Test Report Flange",
+          4
+        ],
+        [
+          "Test Report Decal",
+          4
+        ],
+        [
+          "Cocopure_Riverside rev1",
+          4
+        ],
+        [
+          "Cocopure_Riverside rev1",
+          5
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          4
+        ],
+        [
+          "Test Report Preform (1)",
+          4
+        ],
+        [
+          "Test Report Spool",
+          4
+        ],
+        [
+          "Brass Clad Roll  _test_report_Cognex",
+          4
+        ],
+        [
+          "Brass Clad Roll _test_report_Euresys deep learning studio.",
+          4
+        ],
+        [
+          "Test Report - ShirtButtons Rev.02 (1)",
+          4
+        ]
+      ],
+      "note": "Flange 0.2 sec/ea, Decal 0.4 sec/ea, Cocopure 0.03 sec/ea (p4) and 185/260 ms (p5), Nexo 0.05 sec/ea (missed in the first draft; found by the agent). 2026-11-13 (checked against the stored page text of all 39 documents): also Preform (1) 0.3, Spool 0.3 and both Brass Clad Roll reports 0.9 sec/ea. Acceptable: Bolt Inspection pp5-7 show the KEYENCE sensor's 'Process: 98ms' per image (a screenshot, not a line cycle time). brass rod and Test Report (2) 20cm/s are a speed, not time per piece. Not: Tray Checker 2 sec, ACME 6 sec, Aluminium Blur 20 sec/pcs, Test Report ยา 25 pcs/min (2.4 s; its 0.8 s is inspection time). 2026-11-20 (user agreed): ShirtButtons p4 'Process T/Time: 0.3 sec/ea' is required; TestReportเช็คฝา p4 states only 'Process inspection T/Time: 0.2 sec/ea' with 'Total cycle time: XX sec' hidden (acceptable)."
+    },
+    {
+      "id": "H15",
+      "kind": "scoped",
+      "lang": "th",
+      "skill": "Thai question about a Thai concept, list answer",
+      "question": "ปัญหาของลูกค้าในโปรเจค Data Bridge มีอะไรบ้าง",
+      "reference": "The customer problems are: data is re-keyed by hand with a risk of human error, no real-time monitoring, machines and NovaERP work as separate systems, time is lost exporting and importing inspection results, and there is no full traceability.",
+      "projects": [
+        "Concept Design - BlueLeaf Engineering - DataBridge"
+      ],
+      "must_contain": [
+        [
+          "Human Error",
+          "คีย์ซ้ำ",
+          "คีย์ซํ้า",
+          "แรงงาน"
+        ],
+        [
+          "Real-Time",
+          "realtime",
+          "real time",
+          "เรียลไทม์"
+        ],
+        [
+          "Traceability",
+          "ย้อนตรวจสอบ"
+        ]
+      ],
+      "evidence": [
+        [
+          "Concept Design - BlueLeaf Engineering - DataBridge",
+          3
+        ],
+        [
+          "Concept Design - BlueLeaf Engineering - DataBridge",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H16",
+      "kind": "ranking",
+      "lang": "en",
+      "skill": "find (uses BASLER) then rank by a measure stated in other words (Inspection Match rate)",
+      "question": "Which project using BASLER CAMERA and has the Highest accuracy ?",
+      "reference": "Among the BASLER camera projects, the highest stated inspection match rate is 99.87%, for example Test Report Decal and Tray Checker.",
+      "projects": [
+        "brass rod",
+        "Test Report (2)",
+        "Test Report Aluminium Blur V2",
+        "Test Report Flange",
+        "Test Report Spool",
+        "Test Report Decal",
+        "Tray Checker",
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "must_contain": [
+        [
+          "Highest"
+        ],
+        [
+          "99.87"
+        ]
+      ],
+      "evidence": [
+        [
+          "Test Report Decal",
+          4
+        ],
+        [
+          "Tray Checker",
+          4
+        ]
+      ],
+      "note": "Live 2026-10-20 the agent answered nothing: one quote cannot prove both facts and discovery does not order."
+    },
+    {
+      "id": "H17",
+      "kind": "ranking",
+      "lang": "en",
+      "skill": "rank only the two projects the question names",
+      "question": "Which project has the highest accuracy brass rod project or tray checker project ?",
+      "reference": "Tray Checker has the higher accuracy: a 99.87% inspection match rate, against brass rod's 98% match rate (95.417% image detection accuracy).",
+      "projects": [
+        "brass rod",
+        "Tray Checker"
+      ],
+      "must_contain": [
+        [
+          "Tray Checker"
+        ],
+        [
+          "99.87"
+        ]
+      ],
+      "must_not_contain": [
+        "Cocopure",
+        "ACME",
+        "Test Report Flange"
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          4
+        ]
+      ],
+      "note": "Live 2026-10-26 all 36 projects were ranked: find-then-rank ignored the two resolved names."
+    },
+    {
+      "id": "H18",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "Thai verb glued to the item",
+      "question": "ตรวจสอบกระดุม",
+      "reference": "Test Report กระดุม and Test Report - ShirtButtons Rev.02 (1) inspect buttons (กระดุม, page 3 of each).",
+      "expected_projects": [
+        "Test Report กระดุม",
+        "Test Report - ShirtButtons Rev.02 (1)"
+      ],
+      "evidence": [
+        [
+          "Test Report กระดุม",
+          3
+        ],
+        [
+          "Test Report - ShirtButtons Rev.02 (1)",
+          3
+        ]
+      ],
+      "note": "2026-11-17 👎: the required term kept the verb (ตรวจสอบกระดุม), no page wrote it, the item was searched as \"button\" and both button reports were ruled out."
+    },
+    {
+      "id": "H19",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "Thai verb glued to the item",
+      "question": "งานเช็คกระดุม",
+      "reference": "Test Report กระดุม and Test Report - ShirtButtons Rev.02 (1) inspect buttons (กระดุม, page 3 of each).",
+      "expected_projects": [
+        "Test Report กระดุม",
+        "Test Report - ShirtButtons Rev.02 (1)"
+      ],
+      "evidence": [
+        [
+          "Test Report กระดุม",
+          3
+        ],
+        [
+          "Test Report - ShirtButtons Rev.02 (1)",
+          3
+        ]
+      ],
+      "note": "2026-11-17 👎, as H18 with \"งาน\" and \"เช็ค\" in front of the item."
+    },
+    {
+      "id": "H20",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "Thai verb glued to the item",
+      "question": "งานตรวจกระดุม",
+      "reference": "Test Report กระดุม and Test Report - ShirtButtons Rev.02 (1) inspect buttons (กระดุม, page 3 of each).",
+      "expected_projects": [
+        "Test Report กระดุม",
+        "Test Report - ShirtButtons Rev.02 (1)"
+      ],
+      "evidence": [
+        [
+          "Test Report กระดุม",
+          3
+        ],
+        [
+          "Test Report - ShirtButtons Rev.02 (1)",
+          3
+        ]
+      ],
+      "note": "2026-11-17 👎, as H18 with \"งาน\" and \"ตรวจ\" in front of the item."
+    },
+    {
+      "id": "H21",
+      "kind": "scoped",
+      "lang": "th",
+      "skill": "a named product the classifier took for a \"which projects\" question",
+      "question": "การเชื่อมต่อทั้งหมดของเครื่องปริ้น ink jet hitachi",
+      "reference": "The Hitachi UX manuals describe the printer's connections: RS-232C, Ethernet, the external communication connector and the I/O signal terminals.",
+      "projects": [
+        "Hitachi_UX_Instruction_Manual",
+        "Hitachi_UX_Series_Brochure_and_Datasheet",
+        "Hitachi_UX_Technical_Manual"
+      ],
+      "must_contain": [
+        [
+          "RS-232C",
+          "Ethernet",
+          "communication connector",
+          "I/O",
+          "สายสัญญาณ"
+        ]
+      ],
+      "note": "2026-11-18 👎: labelled discovery (no \"which\" in the question), which leaves manuals out, so all 42 customer projects were checked and none matched."
+    },
+    {
+      "id": "H22",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "a word that a project has only in its file name, and manuals that hold it",
+      "question": "มีอะไรที่เกี่ยวกับ PCB บ้าง",
+      "reference": "Bright Circuit Test Report PCB is the customer project about a PCB (its pages say \"board\"); the Open eVision examples Inspecting a PCB and Measuring the Warpage of a PCB are reference documents.",
+      "expected_projects": [
+        "Bright Circuit Test Report PCB"
+      ],
+      "evidence": [
+        [
+          "Bright Circuit Test Report PCB",
+          2
+        ]
+      ],
+      "note": "2026-11-18 👎: only ch5.pdf (CPU Scheduling, \"PCB\" = Process Control Block) was listed. ch5 is now marked as a reference document."
+    },
+    {
+      "id": "H23",
+      "kind": "discovery",
+      "lang": "en",
+      "skill": "a price condition with no unit",
+      "question": "Which project price more than 500,000",
+      "reference": "Test Report Preform (1) (820,000 B., p24), Test Report ยา (720,000-880,000, p21) and Tray Checker (560,000 B., p13) state a price above 500,000 baht; six reports hide theirs as XX0,000.",
+      "expected_projects": [
+        "Test Report Preform (1)",
+        "Test Report ยา",
+        "Tray Checker"
+      ],
+      "acceptable_projects": [
+        "Test Report Flange"
+      ],
+      "evidence": [
+        [
+          "Test Report Preform (1)",
+          24
+        ],
+        [
+          "Test Report ยา",
+          21
+        ],
+        [
+          "Tray Checker",
+          13
+        ]
+      ],
+      "note": "2026-11-19 👎: no unit, so it was searched as the text \"500,000\" and every project was ruled out. Flange p17 is a side remark (\"ราคาอาจจะ 1,000,000++\"), acceptable not required."
+    },
+    {
+      "id": "H24",
+      "kind": "discovery",
+      "lang": "en",
+      "skill": "a price condition in baht written \"B\"",
+      "question": "Which project price more than 500,000 B",
+      "reference": "Test Report Preform (1) (820,000 B., p24), Test Report ยา (720,000-880,000, p21) and Tray Checker (560,000 B., p13) state a price above 500,000 baht; six reports hide theirs as XX0,000.",
+      "expected_projects": [
+        "Test Report Preform (1)",
+        "Test Report ยา",
+        "Tray Checker"
+      ],
+      "acceptable_projects": [
+        "Test Report Flange"
+      ],
+      "evidence": [
+        [
+          "Test Report Preform (1)",
+          24
+        ],
+        [
+          "Test Report ยา",
+          21
+        ],
+        [
+          "Tray Checker",
+          13
+        ]
+      ],
+      "note": "2026-11-19 👎: the reports write \"B.\" and the question \"B\"; the bare \"B\" was not read as baht."
+    },
+    {
+      "id": "H25",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "other projects than the one named",
+      "question": "มีโปรเจ็คเกี่ยวกับ Acme อันอื่นอีกใหม",
+      "reference": "Besides ACME AUTO LABEL INSPECTION-REVISE1, Test Report Decal shows ACME (Cognex screenshots, p6-8).",
+      "expected_projects": [
+        "Test Report Decal"
+      ],
+      "evidence": [
+        [
+          "Test Report Decal",
+          6
+        ]
+      ],
+      "note": "2026-11-19 👎: answered from ACME AUTO LABEL's own files (\"not found\")."
+    },
+    {
+      "id": "H26",
+      "kind": "discovery",
+      "lang": "en",
+      "skill": "a topic Qwen took for a project name",
+      "question": "Hair Inspection project",
+      "reference": "Test Report - Cake (p3 \"2. Hair\", p15-18 \"ผม\") and Nexo snackpack V1a 2 (p39 \"เส้นผม\") inspect for hair.",
+      "expected_projects": [
+        "Test Report - Cake",
+        "Nexo snackpack V1a 2"
+      ],
+      "evidence": [
+        [
+          "Test Report - Cake",
+          3
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          39
+        ]
+      ],
+      "note": "2026-11-19 👎: Qwen named a project \"Hair Inspection\"; the decision loop hit its step limit."
+    },
+    {
+      "id": "H27",
+      "kind": "discovery",
+      "lang": "en",
+      "skill": "a phrase whose item word is rare",
+      "question": "Is there a Hair detection project ?",
+      "reference": "Test Report - Cake (p3 \"2. Hair\", p15-18 \"ผม\") and Nexo snackpack V1a 2 (p39 \"เส้นผม\") inspect for hair.",
+      "expected_projects": [
+        "Test Report - Cake",
+        "Nexo snackpack V1a 2"
+      ],
+      "evidence": [
+        [
+          "Test Report - Cake",
+          3
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          39
+        ]
+      ],
+      "note": "2026-11-19 👎: \"hair detection\" was required whole; Cake writes \"2. Hair\". Nexo writes Thai only."
+    },
+    {
+      "id": "H28",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "the item in the other language too",
+      "question": "โปรเจ็คตรวจสอบเส้นผม",
+      "reference": "Test Report - Cake (p3 \"2. Hair\", p15-18 \"ผม\") and Nexo snackpack V1a 2 (p39 \"เส้นผม\") inspect for hair.",
+      "expected_projects": [
+        "Test Report - Cake",
+        "Nexo snackpack V1a 2"
+      ],
+      "evidence": [
+        [
+          "Test Report - Cake",
+          3
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          39
+        ]
+      ],
+      "note": "2026-11-19 👎: \"เส้นผม\" is on Nexo p39 only; Cake writes \"Hair\" and \"ผม\"."
+    },
+    {
+      "id": "H29",
+      "kind": "discovery",
+      "lang": "en",
+      "skill": "a category the documents write as instances",
+      "question": "Can you tell me about project that food related?",
+      "reference": "Food projects: Test Report - Cake (cake), Nexo snackpack V1a 2 (The Nexo Snackpack Co.), Test Report - Delmar (p10 \"SnackScan Pro — ระบบตรวจสอบคุณภาพและโลโก้อาหาร\") ; Cocopure_Riverside rev1 (coconut-milk bottles, \"ขวดกะทิ\") and Sauce dispenser Inspection are acceptable (food only by what the product is).",
+      "expected_projects": [
+        "Test Report - Cake",
+        "Nexo snackpack V1a 2",
+        "Test Report - Delmar Rev.01 1",
+        "Cocopure_Riverside rev1",
+        "Suace dispenser Inspection"
+      ],
+      "acceptable_projects": [],
+      "evidence": [
+        [
+          "Test Report - Cake",
+          3
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          3
+        ],
+        [
+          "Test Report - Delmar Rev.01 1",
+          10
+        ],
+        [
+          "Cocopure_Riverside rev1",
+          4
+        ]
+      ],
+      "note": "2026-11-20 👎 \"what about cake?\": the word rule dropped every project whose pages lack \"food\"; Cake was the 3rd closest by meaning. 2026-11-24: Cocopure (p4 \"ขวดกะทิ\", coconut-milk bottle) and Sauce dispenser (p1) moved from acceptable to expected: a category question must find every project of the category (project cards)."
+    },
+    {
+      "id": "H30",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "a Thai category with a question particle glued on",
+      "question": "มีโปรเจคไหนที่เกี่ยวข้องกับอาหารใหม",
+      "reference": "Food projects: Test Report - Cake (cake), Nexo snackpack V1a 2 (The Nexo Snackpack Co.), Test Report - Delmar (p10 \"SnackScan Pro — ระบบตรวจสอบคุณภาพและโลโก้อาหาร\") ; Cocopure_Riverside rev1 (coconut-milk bottles, \"ขวดกะทิ\") and Sauce dispenser Inspection are acceptable (food only by what the product is).",
+      "expected_projects": [
+        "Test Report - Cake",
+        "Nexo snackpack V1a 2",
+        "Test Report - Delmar Rev.01 1",
+        "Cocopure_Riverside rev1",
+        "Suace dispenser Inspection"
+      ],
+      "acceptable_projects": [],
+      "evidence": [
+        [
+          "Test Report - Cake",
+          3
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          3
+        ],
+        [
+          "Test Report - Delmar Rev.01 1",
+          10
+        ],
+        [
+          "Cocopure_Riverside rev1",
+          4
+        ]
+      ],
+      "note": "2026-11-20 👎 \"cake isn't food?\": \"ใหม\" (typo for ไหม) was glued to the term (\"อาหารใหม\"), searched as \"fresh food\". 2026-11-24: Cocopure (p4 \"ขวดกะทิ\", coconut-milk bottle) and Sauce dispenser (p1) moved from acceptable to expected: a category question must find every project of the category (project cards)."
+    },
+    {
+      "id": "H31",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "a Thai word written on no page, found by its English spelling (rule english_spellings)",
+      "question": "มีโปรเจ็คไหนบ้างที่เกี่ยวข้องกับการตรวจ ฉลากสินค้า",
+      "reference": "Label inspection projects: Cocopure_Riverside rev1 (p2 \"bottle label completeness inspection\"), Nexo snackpack V1a 2 (p2 \"vision system for bottle label completeness inspection\"), ACME AUTO LABEL INSPECTION-REVISE1 (p2 \"Auto Label Inspection\"). Acceptable: Logo & barcode_SQT (p2 labeling and packing process), Test Report Decal (p1 \"Auto Decal Inspection\", p4 item \"Label\"), Test Report_TKL_Lumen Thailand (p9 reads code on a decal).",
+      "expected_projects": [
+        "Cocopure_Riverside rev1",
+        "Nexo snackpack V1a 2",
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "acceptable_projects": [
+        "Logo & barcode_SQT",
+        "Test Report Decal",
+        "Test Report_TKL_Lumen Thailand"
+      ],
+      "evidence": [
+        [
+          "Cocopure_Riverside rev1",
+          2
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          2
+        ],
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          2
+        ]
+      ],
+      "note": "2026-11-23 rule audit: english_spellings never fired in the eval. 👎 feedback 4: \"ฉลากสินค้า\" is on no page and the answer was \"none\"."
+    },
+    {
+      "id": "H32",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "Which projects are for the pharmaceutical industry?",
+      "reference": "Test Report ยา is a pharmaceutical surface contaminant inspection.",
+      "expected_projects": [
+        "Test Report ยา"
+      ],
+      "acceptable_projects": [
+        "Report"
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          1
+        ]
+      ],
+      "note": "2026-11-24, category question (project cards): expected = the page says it; acceptable = fits, but no page says it. Written from page text, not from the cards."
+    },
+    {
+      "id": "H33",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "มีโปรเจคไหนเกี่ยวกับอุตสาหกรรมยาบ้าง",
+      "reference": "Test Report ยา is a pharmaceutical surface contaminant inspection.",
+      "expected_projects": [
+        "Test Report ยา"
+      ],
+      "acceptable_projects": [
+        "Report"
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          1
+        ]
+      ],
+      "note": "2026-11-24, category question (project cards): expected = the page says it; acceptable = fits, but no page says it. Written from page text, not from the cards."
+    },
+    {
+      "id": "H34",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "Which projects are in the automotive industry?",
+      "reference": "Concept Inspection Final Engine by robot inspects engines for Northwind Motors / KESTREL.",
+      "expected_projects": [
+        "Concept Inspection Final Engine by robot"
+      ],
+      "acceptable_projects": [
+        "Bolt Inspection Report",
+        "Concept_Design_ZEN_Paint Process IOT",
+        "Test Report Flange"
+      ],
+      "evidence": [
+        [
+          "Concept Inspection Final Engine by robot",
+          1
+        ]
+      ],
+      "note": "2026-11-24, category question (project cards): expected = the page says it; acceptable = fits, but no page says it. Written from page text, not from the cards."
+    },
+    {
+      "id": "H35",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "มีโปรเจคเกี่ยวกับรถยนต์บ้างไหม",
+      "reference": "Concept Inspection Final Engine by robot inspects engines for Northwind Motors / KESTREL.",
+      "expected_projects": [
+        "Concept Inspection Final Engine by robot"
+      ],
+      "acceptable_projects": [
+        "Bolt Inspection Report",
+        "Concept_Design_ZEN_Paint Process IOT",
+        "Test Report Flange"
+      ],
+      "evidence": [
+        [
+          "Concept Inspection Final Engine by robot",
+          1
+        ]
+      ],
+      "note": "2026-11-24, category question (project cards): expected = the page says it; acceptable = fits, but no page says it. Written from page text, not from the cards."
+    },
+    {
+      "id": "H36",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "Which projects are about electronics?",
+      "reference": "Bright Circuit Test Report PCB inspects components on circuit boards.",
+      "expected_projects": [
+        "Bright Circuit Test Report PCB"
+      ],
+      "acceptable_projects": [
+        "Brass Clad Roll  _test_report_Cognex",
+        "Brass Clad Roll _test_report_Euresys deep learning studio.",
+        "Test Report_TKL_Lumen Thailand",
+        "Test Report Spool",
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "evidence": [
+        [
+          "Bright Circuit Test Report PCB",
+          2
+        ]
+      ],
+      "note": "2026-11-24, category question (project cards): expected = the page says it; acceptable = fits, but no page says it. Written from page text, not from the cards."
+    },
+    {
+      "id": "H37",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "โปรเจคที่ใช้ deep learning",
+      "reference": "The projects that use deep learning are Test Report ยา, brass rod, Test Report (2) and Brass Clad Roll _test_report_Euresys deep learning studio., which use Euresys Deep Learning Studio.",
+      "expected_projects": [
+        "Test Report ยา",
+        "brass rod",
+        "Test Report (2)",
+        "Brass Clad Roll _test_report_Euresys deep learning studio.",
+        "Test Report - Cake",
+        "Test Report - Delmar Rev.01 1",
+        "Test Report_TKL_Lumen Thailand"
+      ],
+      "acceptable_projects": [
+        "Nexo snackpack V1a 2",
+        "Report",
+        "01062026_SKYGUARD_01a 1 (1)",
+        "open eVision Deep Learning parameter"
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          5
+        ],
+        [
+          "Test Report ยา",
+          6
+        ],
+        [
+          "brass rod",
+          16
+        ],
+        [
+          "Test Report (2)",
+          16
+        ],
+        [
+          "Brass Clad Roll _test_report_Euresys deep learning studio.",
+          2
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          47
+        ],
+        [
+          "Test Report - Cake",
+          6
+        ],
+        [
+          "Test Report - Delmar Rev.01 1",
+          11
+        ],
+        [
+          "Test Report_TKL_Lumen Thailand",
+          5
+        ]
+      ],
+      "note": "👎 2026-11-26 (#27): with no \"ไหน\" the question was taken as one about the five files whose names say \"Deep Learning\", and answered with the three Open eVision manuals. Same answer key as D3."
+    },
+    {
+      "id": "H38",
+      "kind": "discovery",
+      "lang": "en",
+      "question": "Projects that use deep learning?",
+      "reference": "The projects that use deep learning are Test Report ยา, brass rod, Test Report (2) and Brass Clad Roll _test_report_Euresys deep learning studio., which use Euresys Deep Learning Studio.",
+      "expected_projects": [
+        "Test Report ยา",
+        "brass rod",
+        "Test Report (2)",
+        "Brass Clad Roll _test_report_Euresys deep learning studio.",
+        "Test Report - Cake",
+        "Test Report - Delmar Rev.01 1",
+        "Test Report_TKL_Lumen Thailand"
+      ],
+      "acceptable_projects": [
+        "Nexo snackpack V1a 2",
+        "Report",
+        "01062026_SKYGUARD_01a 1 (1)",
+        "open eVision Deep Learning parameter"
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          5
+        ],
+        [
+          "Test Report ยา",
+          6
+        ],
+        [
+          "brass rod",
+          16
+        ],
+        [
+          "Test Report (2)",
+          16
+        ],
+        [
+          "Brass Clad Roll _test_report_Euresys deep learning studio.",
+          2
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          47
+        ],
+        [
+          "Test Report - Cake",
+          6
+        ],
+        [
+          "Test Report - Delmar Rev.01 1",
+          11
+        ],
+        [
+          "Test Report_TKL_Lumen Thailand",
+          5
+        ]
+      ],
+      "note": "English form of H37 (\"projects that …\" with no \"which\"). Same answer key as D3."
+    },
+    {
+      "id": "H39",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "โปรเจคไหนใช้กล้องมากกว่า 1 ตัวบ้าง",
+      "reference": "The projects that use more than 1 camera are Test Report Flange (2), Test Report Spool (3), Nexo snackpack V1a 2 (at least 3), Test Report Preform (1) (3), ACME AUTO LABEL INSPECTION-REVISE1 (3), Cocopure_Riverside rev1 (1 top + 3 side), Test Report ยา (4), Brass Clad Roll _test_report_Euresys deep learning studio. (2), Suace dispenser Inspection (1 top + 1 side), Test Report - SweetCube Rev.02 (5), Test Report - Delmar Rev.01 1 (2), Test Report_TKL_Lumen Thailand (3), Test Report กระดุม (2) and TestReportเช็คฝา (6).",
+      "expected_projects": [
+        "Test Report Flange",
+        "Test Report Spool",
+        "Nexo snackpack V1a 2",
+        "Test Report Preform (1)",
+        "ACME AUTO LABEL INSPECTION-REVISE1",
+        "Cocopure_Riverside rev1",
+        "Test Report ยา",
+        "Brass Clad Roll _test_report_Euresys deep learning studio.",
+        "Suace dispenser Inspection",
+        "Test Report - SweetCube Rev.02",
+        "Test Report - Delmar Rev.01 1",
+        "Test Report_TKL_Lumen Thailand",
+        "Test Report กระดุม",
+        "TestReportเช็คฝา"
+      ],
+      "acceptable_projects": [
+        "Report"
+      ],
+      "evidence": [
+        [
+          "Test Report Flange",
+          4
+        ],
+        [
+          "Test Report Spool",
+          4
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          4
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          35
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          44
+        ],
+        [
+          "Test Report Preform (1)",
+          4
+        ],
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          4
+        ],
+        [
+          "Cocopure_Riverside rev1",
+          4
+        ],
+        [
+          "Test Report ยา",
+          4
+        ],
+        [
+          "Brass Clad Roll _test_report_Euresys deep learning studio.",
+          4
+        ],
+        [
+          "Suace dispenser Inspection",
+          4
+        ],
+        [
+          "Test Report - SweetCube Rev.02",
+          4
+        ],
+        [
+          "Test Report - Delmar Rev.01 1",
+          4
+        ],
+        [
+          "Test Report_TKL_Lumen Thailand",
+          4
+        ],
+        [
+          "Test Report_TKL_Lumen Thailand",
+          12
+        ],
+        [
+          "Test Report กระดุม",
+          3
+        ],
+        [
+          "Test Report กระดุม",
+          10
+        ],
+        [
+          "TestReportเช็คฝา",
+          4
+        ]
+      ],
+      "note": "👎 2026-11-27 (#30): Brass Clad (Euresys) was cited with its defect list, not \"Number of cameras: 2 Camera\"; Logo & barcode (1 camera and 2 barcode scanners) and Smart Camera for counting pen refill tube (no count) were listed. Key from every report's \"Number of cameras\" line. Report states 5 cameras only in its equipment table (p10)."
+    },
+    {
+      "id": "H40",
+      "kind": "discovery",
+      "lang": "th",
+      "question": "โปรเจคไหนใช้กล้อง 2 ตัวบ้าง",
+      "reference": "The projects that use 2 cameras are Brass Clad Roll _test_report_Euresys deep learning studio., Nexo snackpack V1a 2 (2 cameras front and back, p35), Test Report - Delmar Rev.01 1, Test Report Flange, Test Report กระดุม and Suace dispenser Inspection (1 top view + 1 side view).",
+      "expected_projects": [
+        "Brass Clad Roll _test_report_Euresys deep learning studio.",
+        "Nexo snackpack V1a 2",
+        "Test Report - Delmar Rev.01 1",
+        "Test Report Flange",
+        "Test Report กระดุม",
+        "Suace dispenser Inspection"
+      ],
+      "acceptable_projects": [],
+      "evidence": [
+        [
+          "Brass Clad Roll _test_report_Euresys deep learning studio.",
+          4
+        ],
+        [
+          "Nexo snackpack V1a 2",
+          35
+        ],
+        [
+          "Test Report - Delmar Rev.01 1",
+          4
+        ],
+        [
+          "Test Report Flange",
+          4
+        ],
+        [
+          "Test Report กระดุม",
+          3
+        ],
+        [
+          "Test Report กระดุม",
+          10
+        ],
+        [
+          "Suace dispenser Inspection",
+          4
+        ]
+      ],
+      "note": "👎 2026-11-27 (user screenshot): Cocopure was listed with \"2. ตรวจสอบ…\" from a numbered list (it has 1 + 3 = 4 cameras) and Suace (1 + 1) was missed."
+    }
+  ]
+}

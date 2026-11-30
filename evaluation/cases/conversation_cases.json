@@ -1,0 +1,577 @@
+{
+  "status": "DRAFT (follow-up conversations) — written by Claude Code on 2026-11-17 from facts already checked in agent_cases.json and agent_cases_hard.json; not yet reviewed by the user.",
+  "matching": "Same rules and kinds as agent_cases.json. \"turns\" are asked first, in order, each with what the website sends (the last answer's projects); only the answer to \"question\" is scored. \"standalone\" is what the follow-up means on its own: the AI judge reads it instead of the follow-up.",
+  "cases": [
+    {
+      "id": "M1",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "follow-up that only names the new fact",
+      "turns": [
+        "What is the process cycle time of the ACME auto label inspection?"
+      ],
+      "question": "and the lead time?",
+      "standalone": "What is the lead time of the ACME auto label project?",
+      "reference": "The ACME auto label inspection has a lead time of 8-12 weeks.",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "must_contain": [
+        [
+          "8-12",
+          "8 to 12",
+          "8–12"
+        ]
+      ],
+      "evidence": [
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          21
+        ]
+      ],
+      "note": "Fact from S10."
+    },
+    {
+      "id": "M2",
+      "kind": "scoped",
+      "lang": "th",
+      "skill": "Thai follow-up with no project name",
+      "turns": [
+        "Test Report ยา ราคาเท่าไหร่"
+      ],
+      "question": "แล้วใช้กล้องกี่ตัว",
+      "standalone": "Test Report ยา ใช้กล้องกี่ตัว",
+      "reference": "Test Report ยา ใช้กล้อง 4 ตัว",
+      "projects": [
+        "Test Report ยา"
+      ],
+      "must_contain": [
+        [
+          "4 camera",
+          "4 กล้อง",
+          "4 ตัว",
+          "4 cam",
+          "กล้อง 4"
+        ]
+      ],
+      "evidence": [
+        [
+          "Test Report ยา",
+          4
+        ]
+      ],
+      "note": "Fact from C2 and R2 (4 cameras, p4)."
+    },
+    {
+      "id": "M3",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "\"its\" after a one-project answer",
+      "turns": [
+        "What is the price of the Tray Checker system?"
+      ],
+      "question": "What about its warranty?",
+      "standalone": "What is the warranty of the Tray Checker system?",
+      "reference": "The Tray Checker system has a 1 year warranty with onsite service 3 times.",
+      "projects": [
+        "Tray Checker"
+      ],
+      "must_contain": [
+        [
+          "1 year"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          13
+        ]
+      ],
+      "note": "Fact from H1."
+    },
+    {
+      "id": "M4",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "\"it\" after a \"which project\" answer",
+      "turns": [
+        "which project use IV2-G30F"
+      ],
+      "question": "what gap between the bolt and its base can it detect?",
+      "standalone": "In the bolt inspection, what gap between the bolt and its base can be detected?",
+      "reference": "The bolt inspection can detect a gap of 1 mm between the bolt and its base.",
+      "projects": [
+        "Bolt Inspection Report"
+      ],
+      "must_contain": [
+        [
+          "1 mm",
+          "1mm"
+        ]
+      ],
+      "evidence": [
+        [
+          "Bolt Inspection Report",
+          2
+        ]
+      ],
+      "note": "Turn 1 is D8, the fact is S9."
+    },
+    {
+      "id": "M5",
+      "kind": "scoped",
+      "lang": "th",
+      "skill": "Thai \"and ...?\" follow-up",
+      "turns": [
+        "Valve inspection มี field of view เท่าไหร่"
+      ],
+      "question": "แล้วใช้เลนส์อะไร",
+      "standalone": "ระบบตรวจ valve ของ QVX ใช้เลนส์อะไร",
+      "reference": "ระบบตรวจ valve ของ QVX ใช้เลนส์ 25 mm",
+      "projects": [
+        "QVX_Valve Inspection"
+      ],
+      "must_contain": [
+        [
+          "25mm",
+          "25 mm",
+          "25 มิล"
+        ]
+      ],
+      "evidence": [
+        [
+          "QVX_Valve Inspection",
+          4
+        ]
+      ],
+      "note": "Turn 1 is S2, the fact is H3."
+    },
+    {
+      "id": "M6",
+      "kind": "comparison",
+      "lang": "en",
+      "skill": "question about the previous comparison",
+      "turns": [
+        "Compare the price of Tray Checker and Test Report ยา"
+      ],
+      "question": "which one is cheaper?",
+      "standalone": "Which is cheaper, Tray Checker or Test Report ยา?",
+      "reference": "Tray Checker is cheaper: 560,000 baht, while Test Report ยา costs 720,000 baht or more.",
+      "projects": [
+        "Tray Checker",
+        "Test Report ยา"
+      ],
+      "must_contain": [
+        [
+          "Tray Checker"
+        ],
+        [
+          "560,000",
+          "560000"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          13
+        ],
+        [
+          "Test Report ยา",
+          21
+        ]
+      ],
+      "note": "Turn 1 is C3."
+    },
+    {
+      "id": "M7",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "\"it\" after a one-project list",
+      "turns": [
+        "Which projects use Zebra Aurora software?"
+      ],
+      "question": "What camera does it use?",
+      "standalone": "What camera does the QVX valve inspection use?",
+      "reference": "The QVX valve inspection uses a 5MP camera.",
+      "projects": [
+        "QVX_Valve Inspection"
+      ],
+      "must_contain": [
+        [
+          "5MP",
+          "5 megapixel",
+          "5 MP"
+        ]
+      ],
+      "evidence": [
+        [
+          "QVX_Valve Inspection",
+          4
+        ],
+        [
+          "QVX_Valve Inspection",
+          5
+        ]
+      ],
+      "note": "Turn 1 is D7, the fact is S1."
+    },
+    {
+      "id": "M8",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "same question, new project (\"What about X?\")",
+      "turns": [
+        "What is the image detection accuracy of the brass rod model?"
+      ],
+      "question": "What about the Tray Checker?",
+      "standalone": "What is the accuracy of the Tray Checker?",
+      "reference": "The Tray Checker has an inspection match rate of 99.87%.",
+      "projects": [
+        "Tray Checker"
+      ],
+      "must_contain": [
+        [
+          "99.87"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          4
+        ]
+      ],
+      "note": "Turn 1 is S7; 99.87% from H17."
+    },
+    {
+      "id": "M9",
+      "kind": "not_found",
+      "lang": "en",
+      "skill": "follow-up the documents cannot answer",
+      "turns": [
+        "What is the lead time of the ACME auto label project?"
+      ],
+      "question": "How much does it cost?",
+      "standalone": "How much does the ACME auto label inspection cost?",
+      "reference": "The ACME auto label documents do not state a price.",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "note": "The follow-up form of H10."
+    },
+    {
+      "id": "M10",
+      "kind": "ambiguous",
+      "lang": "en",
+      "skill": "\"that project\" after two projects: ask which",
+      "turns": [
+        "Compare the price of Tray Checker and Test Report ยา"
+      ],
+      "question": "what's the warranty for that project?",
+      "standalone": "What is the warranty of Tray Checker or Test Report ยา (which one is not said)?",
+      "reference": "RagSale should ask which of the two projects is meant: Tray Checker or Test Report ยา.",
+      "note": "Passes on v1.19.0 already (previous_project_ids, follow_up_choice)."
+    },
+    {
+      "id": "M11",
+      "kind": "ambiguous",
+      "lang": "en",
+      "skill": "\"it\" after a seven-project list: ask which",
+      "turns": [
+        "Which projects use Cognex VisionPro software?"
+      ],
+      "question": "how much does it cost?",
+      "standalone": "How much does one of the Cognex VisionPro projects cost (which one is not said)?",
+      "reference": "RagSale should ask which of the listed projects is meant."
+    },
+    {
+      "id": "M12",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "new topic: the last answer must not leak in",
+      "turns": [
+        "What is the price of the Tray Checker system?"
+      ],
+      "question": "How many 1000ml bottles per minute can the Cocopure line inspect?",
+      "standalone": "How many 1000ml bottles per minute can the Cocopure line inspect?",
+      "reference": "The Cocopure line inspects 230 bottles of 1000 ml per minute (260 ms per bottle).",
+      "projects": [
+        "Cocopure_Riverside rev1"
+      ],
+      "must_contain": [
+        [
+          "230"
+        ]
+      ],
+      "must_not_contain": [
+        "560,000"
+      ],
+      "evidence": [
+        [
+          "Cocopure_Riverside rev1",
+          5
+        ]
+      ],
+      "note": "Turn 1 is S6, the question is H2."
+    },
+    {
+      "id": "M13",
+      "kind": "discovery",
+      "lang": "th",
+      "skill": "new \"which projects\" question after a one-project answer",
+      "turns": [
+        "brass rod ราคาเท่าไหร่"
+      ],
+      "question": "กล้อง BASLER ใช้ใน project ไหนบ้าง",
+      "standalone": "กล้อง BASLER ใช้ใน project ไหนบ้าง",
+      "reference": "The projects that use BASLER cameras are brass rod, Test Report (2), Test Report Aluminium Blur V2, Test Report Flange, Test Report Spool, Test Report Decal and Tray Checker.",
+      "expected_projects": [
+        "brass rod",
+        "Test Report (2)",
+        "Test Report Aluminium Blur V2",
+        "Test Report Flange",
+        "Test Report Spool",
+        "Test Report Decal",
+        "Tray Checker"
+      ],
+      "acceptable_projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "evidence": [
+        [
+          "brass rod",
+          16
+        ],
+        [
+          "Test Report (2)",
+          16
+        ],
+        [
+          "Test Report Aluminium Blur V2",
+          10
+        ],
+        [
+          "Test Report Flange",
+          14
+        ],
+        [
+          "Test Report Spool",
+          16
+        ],
+        [
+          "Test Report Decal",
+          17
+        ],
+        [
+          "Tray Checker",
+          12
+        ]
+      ],
+      "note": "Turn 1 is S11, the question is D1: the search must not narrow to brass rod."
+    },
+    {
+      "id": "M14",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "three turns; the fact asked two turns ago, new size",
+      "turns": [
+        "How many 1000ml bottles per minute can the Cocopure line inspect?",
+        "how many cams for side view?"
+      ],
+      "question": "and for 350ml bottles?",
+      "standalone": "How many 350ml bottles per minute can the Cocopure line inspect?",
+      "reference": "The Cocopure line inspects 324 bottles of 350 ml per minute.",
+      "projects": [
+        "Cocopure_Riverside rev1"
+      ],
+      "must_contain": [
+        [
+          "324"
+        ]
+      ],
+      "evidence": [
+        [
+          "Cocopure_Riverside rev1",
+          5
+        ]
+      ],
+      "note": "Turns are H2 and H4; p5 states 350ml = 324 pieces/min."
+    },
+    {
+      "id": "M15",
+      "kind": "scoped",
+      "lang": "en",
+      "skill": "\"the second one\" from a three-project answer",
+      "turns": [
+        "Compare the lead time of Tray Checker, ACME auto label and the BlueLeaf Data Bridge project"
+      ],
+      "question": "the second one, what is its process cycle time?",
+      "standalone": "What is the process cycle time of the ACME auto label inspection?",
+      "reference": "The ACME auto label inspection has a process cycle time of 6 seconds (600 pieces per hour).",
+      "projects": [
+        "ACME AUTO LABEL INSPECTION-REVISE1"
+      ],
+      "must_contain": [
+        [
+          "6sec",
+          "6 sec",
+          "6 second",
+          "600ea/h",
+          "600 ea"
+        ]
+      ],
+      "evidence": [
+        [
+          "ACME AUTO LABEL INSPECTION-REVISE1",
+          4
+        ]
+      ],
+      "note": "Turn 1 is H9 (order as asked: Tray Checker, ACME, Data Bridge); the fact is S3."
+    },
+    {
+      "id": "M16",
+      "kind": "scoped",
+      "lang": "th",
+      "skill": "Thai follow-up after an English answer",
+      "turns": [
+        "What is the price of the Tray Checker system?"
+      ],
+      "question": "แล้วระยะเวลาส่งมอบล่ะ",
+      "standalone": "Tray Checker มีระยะเวลาส่งมอบเท่าไหร่",
+      "reference": "Tray Checker มีระยะเวลาส่งมอบประมาณ 3 เดือนหลังได้รับ PO",
+      "projects": [
+        "Tray Checker"
+      ],
+      "must_contain": [
+        [
+          "3 month",
+          "3 เดือน"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          13
+        ]
+      ],
+      "note": "Fact from H1 (about 3 months after PO)."
+    },
+    {
+      "id": "M17",
+      "kind": "scoped",
+      "lang": "th",
+      "skill": "Thai follow-up rewritten in English",
+      "turns": [
+        "Summarize the Tray Checker project",
+        "แล้วใช้อุปกรณ์อะไรบ้าง"
+      ],
+      "question": "ใช้ software อะไร",
+      "standalone": "Tray Checker ใช้ software อะไร",
+      "reference": "Tray Checker's software page (p12) shows Euresys software with BASLER cameras.",
+      "projects": [
+        "Tray Checker"
+      ],
+      "must_contain": [
+        [
+          "euresys",
+          "basler"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          12
+        ]
+      ],
+      "note": "2026-11-19 👎: Qwen rewrote it as \"What software does Tray Checker use?\"; Python refused the English rewrite (rule \"a Thai question stays Thai\") and asked \"which project?\" with unrelated projects. The answer must be about Tray Checker, in Thai."
+    },
+    {
+      "id": "M18",
+      "kind": "ambiguous",
+      "lang": "en",
+      "skill": "a vague word after a bare name",
+      "turns": [
+        "Acme"
+      ],
+      "question": "another",
+      "standalone": "another (unclear: another question about ACME AUTO LABEL INSPECTION-REVISE1, or another project?)",
+      "reference": "RagSale asks what the user means in words (another ACME question or another project), with no project buttons.",
+      "projects": [],
+      "note": "2026-11-19: answered with buttons for the catalog's first six projects (01062026_SKYGUARD, Auto Load, Cocopure...). Qwen now asks back; Python checks the question."
+    },
+    {
+      "id": "M19",
+      "kind": "scoped",
+      "lang": "th",
+      "skill": "the reply to an ask-back completes the question",
+      "turns": [
+        "ราคาเท่าไหร่"
+      ],
+      "question": "Tray Checker",
+      "standalone": "ราคาเท่าไหร่ Tray Checker",
+      "reference": "Tray Checker ราคา 560,000 บาท (ไม่รวม VAT)",
+      "projects": [
+        "Tray Checker"
+      ],
+      "must_contain": [
+        [
+          "560,000"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          13
+        ]
+      ],
+      "note": "2026-11-19: with no project buttons, the user types the project; it is joined to the question asked back instead of getting the bare-name reply."
+    },
+    {
+      "id": "M20",
+      "kind": "report",
+      "lang": "en",
+      "skill": "\"that project\" points back at the last answer (rule refers_back)",
+      "turns": [
+        "How much does Tray Checker cost?"
+      ],
+      "question": "summarize that project",
+      "standalone": "summarize the Tray Checker project",
+      "reference": "Tray Checker reads tray and batch data into a database; 2 sec/ea, 100 ms inspection, 99.87% match rate, 1 camera (p4); price 560,000 B. excluding VAT, lead time about 3 months (p13).",
+      "projects": [
+        "Tray Checker"
+      ],
+      "min_facts": 3,
+      "facts": [
+        [
+          "560,000"
+        ],
+        [
+          "99.87"
+        ],
+        [
+          "100 ms",
+          "100ms"
+        ],
+        [
+          "2 sec"
+        ],
+        [
+          "3 months"
+        ],
+        [
+          "database"
+        ]
+      ],
+      "evidence": [
+        [
+          "Tray Checker",
+          4
+        ],
+        [
+          "Tray Checker",
+          13
+        ]
+      ],
+      "note": "2026-11-23 rule audit: refers_back never fired; the follow-up rewrite names the project first, so refers_back is the fallback when the rewrite does not."
+    }
+  ]
+}

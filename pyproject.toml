@@ -1,0 +1,58 @@
+[project]
+name = "ragsale"
+version = "0.1.0"
+description = "Local agentic RAG over Thai/English project PDFs, with page citations and Python-checked answers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.5.9",
+    "fastapi>=0.141.1",
+    "langchain>=1.4.0",
+    "langchain-chroma>=1.1.0",
+    "langchain-community>=0.4.2",
+    "langchain-text-splitters>=1.1.2",
+    "openai>=3.13.0",
+    "pydantic>=2.13.5",
+    "pillow>=12.3.0",
+    "pypdf>=6.18.0",
+    "python-multipart>=0.0.32",
+    "sentence-transformers>=6.0.1",
+    "streamlit>=1.63.0",
+    "unstructured[pdf]>=0.27.5",
+    "uvicorn[standard]>=0.52.4",
+    "pdfplumber>=0.11.10",
+    "torch==2.13.0",
+    "torchvision==0.28.0",
+    "paddlepaddle-gpu==3.3.1",
+    "paddleocr==3.7.0",
+    "pythainlp>=5.4,<6",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "paddle-cu126"
+url = "https://www.paddlepaddle.org.cn/packages/stable/cu126/"
+explicit = true
+
+[tool.uv]
+# paddlepaddle-gpu pins older CUDA 12.6 libraries than torch. One copy of each, torch's
+# (newer, same major versions): Paddle OCR ran on exactly these in the 2026-10-20 bake-off.
+override-dependencies = [
+    "nvidia-cudnn-cu12==9.10.2.21",
+    "nvidia-cuda-nvrtc-cu12==12.6.85",
+    "nvidia-cusparselt-cu12==0.7.1",
+    "nvidia-nccl-cu12==2.29.3",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+paddlepaddle-gpu = { index = "paddle-cu126" }
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
